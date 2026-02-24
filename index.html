@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C-Connect | Global Business Solutions</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --blue: #0066CC;
+            --blue-dark: #004C99;
+            --blue-light: #E0F2FE;
+            --orange: #FF6B35;
+            --orange-light: #FF8F66;
+            --dark: #0F172A;
+            --gray: #64748B;
+            --light: #F8FAFC;
+            --green: #00B894;
+        }
+        * { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; }
+        html { scroll-behavior: smooth; }
+        .font-display { font-family: 'Outfit', sans-serif; }
+
+        /* ===== GRADIENT TEXT ===== */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--blue) 0%, #3B82F6 40%, var(--orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), #FF8855);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+            transition: left 0.6s;
+        }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { box-shadow: 0 16px 40px rgba(255, 107, 53, 0.5); transform: translateY(-3px); }
+
+        .btn-outline {
+            border: 2px solid var(--blue);
+            color: var(--blue);
+            background: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-outline:hover {
+            background: var(--blue);
+            color: white;
+            box-shadow: 0 12px 30px rgba(0, 102, 204, 0.35);
+            transform: translateY(-2px);
+        }
+
+        /* ===== CARDS ===== */
+        .card-hover { transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.5s ease; }
+        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.10); }
+        .highlight-card {
+            background: linear-gradient(135deg, rgba(0,102,204,0.05), rgba(255,107,53,0.07));
+            border: 2px solid rgba(0,102,204,0.18) !important;
+            position: relative;
+        }
+        .highlight-card::before {
+            content: '★';
+            position: absolute;
+            top: -14px; right: 18px;
+            background: linear-gradient(135deg, var(--orange), var(--orange-light));
+            color: white;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px;
+            box-shadow: 0 6px 18px rgba(255, 107, 53, 0.45);
+        }
+
+        /* ===== GLOBAL GRADIENT ANIMATION ===== */
+        @keyframes heroGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        body {
+            background: linear-gradient(135deg, #F8FAFC 0%, #DBEAFE 20%, #FEF3C7 40%, #E0F2FE 60%, #FCE7F3 80%, #F8FAFC 100%) !important;
+            background-size: 400% 400% !important;
+            animation: heroGradient 15s ease infinite !important;
+        }
+
+        /* ===== FLOATING SHAPES ===== */
+        @keyframes float1 { 0%,100% { transform: translate(0,0) rotate(0deg); } 33% { transform: translate(30px,-20px) rotate(5deg); } 66% { transform: translate(-10px,15px) rotate(-3deg); } }
+        @keyframes float2 { 0%,100% { transform: translate(0,0) rotate(0deg); } 33% { transform: translate(-25px,18px) rotate(-4deg); } 66% { transform: translate(15px,-12px) rotate(6deg); } }
+        @keyframes float3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(10px,-25px) scale(1.08); } }
+        .float-1 { animation: float1 8s ease-in-out infinite; }
+        .float-2 { animation: float2 10s ease-in-out infinite; }
+        .float-3 { animation: float3 7s ease-in-out infinite; }
+
+        /* ===== ENTRANCE ANIMATIONS (fire once on load) ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-in { opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.45s; }
+        .delay-5 { animation-delay: 0.6s; }
+        .scale-in { animation: fadeInScale 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+        /* ===== PULSE DOT ===== */
+        @keyframes pulse-dot { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+        .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+        /* ===== SHIMMER ===== */
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+        .shimmer {
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-wrapper {
+            position: relative; overflow: hidden; border-radius: 24px;
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            padding: 24px; border: 1px solid rgba(0,0,0,0.06);
+        }
+        .gallery-container { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 8px 4px 16px 4px; scrollbar-width: none; scroll-behavior: smooth; }
+        .gallery-container::-webkit-scrollbar { display: none; }
+        .gallery-item {
+            flex: 0 0 300px; scroll-snap-align: center; border-radius: 20px;
+            overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background: white; position: relative;
+        }
+        .gallery-item::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.25) 0%, transparent 50%);
+            opacity: 0; transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .gallery-item:hover::after { opacity: 1; }
+        .gallery-item:hover { transform: scale(1.03) translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+        .gallery-item img { width: 100%; height: 380px; object-fit: cover; transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 52px; height: 52px; border-radius: 50%;
+            background: white; border: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 10; transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .gallery-nav:hover { background: var(--blue); color: white; transform: translateY(-50%) scale(1.08); box-shadow: 0 8px 30px rgba(0,102,204,0.35); }
+        .gallery-nav.prev { left: 12px; }
+        .gallery-nav.next { right: 12px; }
+
+        /* ===== ICON BOXES ===== */
+        .icon-box {
+            width: 64px; height: 64px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; flex-shrink: 0; padding: 10px;
+            background: linear-gradient(135deg, #EBF5FF, #F0F7FF);
+            border: 1px solid rgba(0,102,204,0.08);
+            transition: all 0.3s;
+        }
+        .icon-box img { width: 100%; height: 100%; object-fit: contain; }
+        .icon-box-sm {
+            width: 52px; height: 52px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; flex-shrink: 0; padding: 8px;
+            background: linear-gradient(135deg, #EBF5FF, #F0F7FF);
+            border: 1px solid rgba(0,102,204,0.08);
+            transition: all 0.3s;
+        }
+        .icon-box-sm img { width: 100%; height: 100%; object-fit: contain; }
+        .icon-box-lg {
+            width: 96px; height: 96px; border-radius: 24px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; flex-shrink: 0; padding: 14px;
+            background: linear-gradient(135deg, #EBF5FF, #F0F7FF);
+            border: 1px solid rgba(0,102,204,0.08);
+            transition: all 0.3s;
+        }
+        .icon-box-lg img { width: 100%; height: 100%; object-fit: contain; }
+
+        /* ===== SILK ROAD MAP ===== */
+        .silk-road-section { position: relative; border-radius: 24px; overflow: hidden; min-height: 500px; }
+        .silk-road-section > img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; }
+        .silk-road-overlay {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.5) 100%);
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 40px; text-align: center;
+        }
+
+        /* ===== GLASS EFFECT ===== */
+        .glass { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); }
+
+        /* ===== TAG BADGE ===== */
+        .tag-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 16px; border-radius: 100px;
+            font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+        }
+
+        /* ===== INPUT FOCUS ===== */
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--blue) !important;
+            box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.12) !important;
+            outline: none;
+        }
+
+        /* ===== DECORATIVE PATTERNS ===== */
+        .dot-pattern {
+            background-image: radial-gradient(circle at 1px 1px, rgba(0,102,204,0.06) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+        .cross-pattern {
+            background-image:
+                linear-gradient(rgba(0,102,204,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,102,204,0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* ===== WAVE DIVIDERS ===== */
+        .wave-top, .wave-bottom { position: absolute; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+        .wave-top { top: -1px; }
+        .wave-bottom { bottom: -1px; transform: rotate(180deg); }
+        .wave-top svg, .wave-bottom svg { position: relative; display: block; width: calc(100% + 1.3px); height: 50px; }
+
+        /* ===== GLOW LINES ===== */
+        @keyframes glowPulse { 0%,100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+        .glow-line { height: 2px; background: linear-gradient(90deg, transparent, var(--blue), var(--orange), transparent); animation: glowPulse 3s ease-in-out infinite; }
+        .glow-line-vertical { width: 2px; background: linear-gradient(180deg, transparent, var(--blue), var(--orange), transparent); animation: glowPulse 4s ease-in-out infinite; }
+
+        /* ===== SECTION ACCENTS ===== */
+        .accent-orb {
+            position: absolute; border-radius: 50%; pointer-events: none;
+            filter: blur(80px); opacity: 0.15;
+        }
+
+        /* ===== ROUTE FEATURED CARD ===== */
+        .route-featured {
+            box-shadow: 0 0 0 1px rgba(0,102,204,0.2), 0 20px 50px rgba(0,102,204,0.3);
+        }
+        .route-featured::before {
+            content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px;
+            background: linear-gradient(135deg, var(--blue), var(--orange));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+        }
+
+        /* ===== ANIMATED COUNTER GLOW ===== */
+        .stat-glow {
+            text-shadow: 0 0 30px rgba(0,102,204,0.2);
+        }
+
+        /* ===== DECORATIVE GEO SHAPES ===== */
+        .geo-circle { border: 2px solid rgba(0,102,204,0.08); border-radius: 50%; position: absolute; pointer-events: none; }
+        .geo-ring { border: 1px dashed rgba(255,107,53,0.12); border-radius: 50%; position: absolute; pointer-events: none; }
+
+        /* ===== SECTION STRIPE ACCENT ===== */
+        .stripe-accent {
+            position: relative;
+        }
+        .stripe-accent::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--blue), var(--orange), var(--green), var(--blue));
+            background-size: 300% 100%;
+            animation: heroGradient 6s linear infinite;
+        }
+    </style>
+</head>
+<body class="antialiased" style="background: var(--light); color: var(--dark);">
+    <div id="app"></div>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel">
+        const { useState, useRef, useEffect } = React;
+
+        const icons = {
+            benefits: ['./benefits_01_transparency.png','./benefits_02_risk_mitigation.png','./benefits_03_speed.png','./benefits_04_cost_efficiency.png','./benefits_05_local_expertise.png','./benefits_06_end_to_end_support.png'],
+            industries: ['./sectors_01_electric_car.png','./sectors_02_leaf.png','./sectors_03_lipstick.png','./sectors_04_medical.png','./sectors_05_solar.png','./sectors_06_factory.png','./sectors_07_apple.png','./sectors_08_tshirt.png','./sectors_09_smartphone.png','./sectors_10_diamond.png','./sectors_11_hanger.png','./sectors_12_gear.png'],
+            services: ['./services_01_global_logistics.png','./services_02_contract.png','./services_03_integration.png']
+        };
+
+        const Icon = ({ type, index, size = 'md' }) => {
+            const src = icons[type]?.[index] || '';
+            const boxClass = size === 'lg' ? 'icon-box-lg' : size === 'sm' ? 'icon-box-sm' : 'icon-box';
+            return (<div className={boxClass}><img src={src} alt="" loading="lazy" /></div>);
+        };
+
+        const NavIcons = {
+            home: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>,
+            globe: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
+            briefcase: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>,
+            plane: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>,
+            users: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
+            mail: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>,
+            mapPin: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>,
+            clock: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>,
+            chevronLeft: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5"><path d="m15 18-6-6 6-6"/></svg>,
+            chevronRight: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5"><path d="m9 18 6-6-6-6"/></svg>,
+            arrowRight: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-5 h-5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>,
+            check: () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4"><polyline points="20 6 9 17 4 12"/></svg>,
+            sparkle: () => <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4"><path d="M12 2L13.9 8.1L20 10L13.9 11.9L12 18L10.1 11.9L4 10L10.1 8.1L12 2Z"/></svg>,
+        };
+
+        const travelImages = [
+            { src: './t1.jpg', alt: 'City Night View' }, { src: './t2.jpg', alt: 'Horse Riding Adventure' },
+            { src: './t3.jpg', alt: 'Traditional Cuisine' }, { src: './t4.jpg', alt: 'Mountain Roads' },
+            { src: './c1.jpg', alt: 'Snow Mountain Highway' }, { src: './c2.jpg', alt: 'Traditional Craftsman' },
+            { src: './c3.jpg', alt: 'Local Market' }, { src: './c4.jpg', alt: 'Mountain BBQ' }
+        ];
+        const eventImages = [
+            { src: './e1.jpg', alt: 'Winter Wedding Ceremony' }, { src: './e4.jpg', alt: 'Snow Wedding Arch' },
+            { src: './e5.jpg', alt: 'Wedding Couple' }, { src: './e2.jpg', alt: 'Birthday Celebration' },
+            { src: './e3.jpg', alt: 'Event Venues & Dining' }, { src: './e6.jpg', alt: 'Outdoor Banquet' }
+        ];
+
+        /* ===== WAVE DIVIDER COMPONENT ===== */
+        const WaveDivider = ({ color = '#ffffff', flip = false }) => (
+            <div className={flip ? 'wave-bottom' : 'wave-top'}>
+                <svg viewBox="0 0 1200 50" preserveAspectRatio="none">
+                    <path d="M0,25 C200,50 400,0 600,25 C800,50 1000,0 1200,25 L1200,50 L0,50 Z" fill={color}></path>
+                </svg>
+            </div>
+        );
+
+        const translations = {
+            en: {
+                nav: { home: 'Home', about: 'About', services: 'Import-Export Trading', travel: 'Business Travel Services', otherServices: 'Other Services', careers: 'Careers', contact: 'Contact', cta: 'Get Started' },
+                hero: { badge: 'Your Bridge to Global Markets', title: 'Connect Your Business to', highlight: 'Unlimited Opportunities', subtitle: 'We simplify international trade between China and Central Asia with the rest of the world.', cta1: 'Start Your Journey', cta2: 'Learn More', stats: [{ value: '50%', label: 'Faster Than Sea' }, { value: '7-15', label: 'Days to Europe' }, { value: '40+', label: 'Countries' }] },
+                report: {
+                    promo: { title: 'Export Feasibility Analysis & Quotation', price: '€150', subtitle: 'NO OBLIGATIONS.', desc: 'Receive a detailed report covering feasibility, timelines, and a strategic roadmap', cta: 'Get your report now' },
+                    section: { tag: 'Technical Report', title: 'Detailed Report', subtitle: 'Import or export with confidence', desc1: 'Do you want to import or export with confidence? Request our personalized Technical Report: a comprehensive analysis including product quotations, logistics costs, and operational feasibility.', desc2: 'With an investment starting at just €150, you will receive an accurate snapshot of the current market, allowing you to move forward with reliable data. Furthermore, if you decide to proceed with us within 30 days, the cost of the report will be fully refunded as a bonus on your final order.', desc3: 'Start planning your business now without surprises. Our Report offers the protection you need: cost analysis, currency fluctuations, and logistics, all in a single technical document.', cta: 'Request Your Report', guarantee: '30-day money-back guarantee if you proceed with us' },
+                    price: '€150', oldPrice: '€300', tagline: 'NO OBLIGATIONS.'
+                },
+                benefits: { tag: 'Why Choose Us', title: 'The C-Connect Advantage', subtitle: 'We turn complex international trade into simple partnerships', items: [
+                    { title: 'Full Transparency', desc: 'Real-time tracking, clear pricing. No hidden fees.', highlight: true },
+                    { title: 'Risk Mitigation', desc: 'Full compliance, quality inspections, insurance.', highlight: true },
+                    { title: 'Speed to Market', desc: 'Cut delivery times in half with optimized routes.' },
+                    { title: 'Cost Efficiency', desc: 'Save up to 30% on logistics costs.' },
+                    { title: 'Local Expertise', desc: 'Native teams in all countries involved.' },
+                    { title: 'End-to-End Support', desc: 'Fulfillment, EU-based warehousing, and a dedicated partner for every need — from sourcing to last-mile delivery.' }
+                ]},
+                routes: { tag: 'Strategic Routes', title: 'The Xinjiang Gateway', subtitle: 'Connecting China and Central Asia to global markets', cards: [
+                    { region: 'Central Asia', countries: 'Kazakhstan, Uzbekistan, Kyrgyzstan', time: '7-12 days', benefit: 'Direct via Khorgos', featured: false },
+                    { region: 'Europe', countries: 'Germany, Poland, France, Italy', time: '7-15 days', benefit: '50% faster than sea', featured: true },
+                    { region: 'Middle East', countries: 'UAE, Saudi Arabia, Iran', time: '17-22 days', benefit: 'Rail-road routes', featured: false },
+                    { region: 'Africa', countries: 'Kenya, Egypt, South Africa', time: '20-28 days', benefit: 'Multimodal solutions', featured: false }
+                ]},
+                services: { tag: 'Import-Export Trading Services', title: 'Complete Trade Solutions', subtitle: 'Logistics, trading support, or both', tabs: [{ id: 'logistics', label: 'Logistics', idx: 0 }, { id: 'trade', label: 'Trade', idx: 1 }, { id: 'integrated', label: 'Full Service', idx: 2 }],
+                    logistics: { title: 'Cross-Border Logistics', desc: 'We move your goods with speed and reliability.', features: ['Multi-modal transport', 'Customs clearance', 'Bonded warehouse', 'Real-time tracking', 'Cold chain', 'Dangerous goods'], benefit: 'Focus on your business' },
+                    trade: { title: 'Cross-Border Trade', desc: 'Expert sourcing and supplier management.', features: ['Supplier sourcing', 'Price negotiation', 'Quality control', 'Payment handling', 'Compliance', 'Consolidation'], benefit: 'Access new suppliers' },
+                    integrated: { title: 'Full Service & Fulfillment', desc: 'Trade, logistics, and fulfillment under one roof. We store your goods in our European warehouse network, handle order processing, and manage last-mile delivery — so you can sell without borders.', features: ['European warehousing & storage', 'Order fulfillment & pick-and-pack', 'Streamlined communication', 'Consolidated payments', 'Risk management', 'Dedicated account manager'], benefit: 'Sell globally, deliver locally' }
+                },
+                industries: { tag: 'Industries', title: 'Sector Expertise', showMore: 'Show All', showLess: 'Show Less', items: [
+                    { name: 'Automotive', desc: 'EVs, spare parts' }, { name: 'Herbs & Supplements', desc: 'Phytotherapy' },
+                    { name: 'Cosmetics', desc: 'Skincare, OEM' }, { name: 'Healthcare', desc: 'Medical devices' },
+                    { name: 'Green Tech', desc: 'Solar, batteries' }, { name: 'Fulfillment & 3PL', desc: 'Warehousing' },
+                    { name: 'Agriculture', desc: 'Produce, nuts' }, { name: 'Textiles', desc: 'Cotton, apparel' },
+                    { name: 'Electronics', desc: 'Consumer tech' }, { name: 'Luxury Goods', desc: 'High-value items' },
+                    { name: 'Fashion', desc: 'Clothing, accessories' }, { name: 'Machinery', desc: 'Industrial equipment' }
+                ]},
+                travel: { tag: 'Business Travel Services', title: 'Discover the Silk Road', subtitle: 'Unforgettable journeys through Xinjiang and Central Asia', cta: 'Explore Travel Services', page: {
+                    heroTitle: 'Travel & Experiences', heroSubtitle: 'Adventure, culture, or business — we craft personalized trips along the ancient Silk Road.',
+                    business: { tag: 'Business Travel', title: 'Strategic Business Trips', desc: 'Our business trips are designed to help you establish real connections with suppliers, manufacturers, and distributors across China and Central Asia. We handle every detail so you can focus on growing your business.',
+                        objectives: [
+                            { title: 'Factory & Supplier Visits', desc: 'Tour production facilities, inspect quality firsthand, and negotiate directly with manufacturers. We pre-screen and schedule visits tailored to your product category.' },
+                            { title: 'Trade Fair Attendance', desc: 'Access major exhibitions like the Canton Fair, Urumqi Trade Expo, and Central Asian industry events. We manage tickets, interpretation, and follow-up meetings.' },
+                            { title: 'Market Research & Scouting', desc: 'Explore wholesale markets, assess local demand, and identify opportunities. Our team provides real-time market intelligence and competitor analysis.' },
+                            { title: 'Partnership Development', desc: 'Meet potential business partners, government trade offices, and logistics providers. We arrange formal meetings with qualified counterparts.' }
+                        ],
+                        includes: ['Dedicated business interpreter', 'Pre-arranged meeting schedules', 'Ground transportation & premium hotels', 'Real-time support & local SIM card', 'Post-trip contact follow-up report', 'Support with payment configuration', 'VPN configuration']
+                    },
+                    leisure: { tag: 'Leisure & Culture', title: 'Unforgettable Experiences', desc: 'Discover the breathtaking landscapes and rich cultural heritage of the Silk Road. From snow-capped mountains to ancient bazaars, every trip is a journey through history and natural wonder.',
+                        objectives: [
+                            { title: 'Silk Road Heritage Tours', desc: 'Walk in the footsteps of Marco Polo through ancient cities like Kashgar, Samarkand, and Bukhara. Visit UNESCO World Heritage sites, centuries-old mosques, and vibrant bazaars.' },
+                            { title: 'Mountain & Nature Adventures', desc: 'Trek through the Tian Shan mountains, camp by crystal-clear lakes like Sayram and Karakul, and experience the vast Taklamakan Desert landscapes.' },
+                            { title: 'Culinary & Cultural Immersion', desc: 'Taste authentic Uyghur cuisine, learn traditional cooking, attend local festivals, and experience nomadic hospitality in yurts on the Kazakh steppe.' },
+                            { title: 'Photography & Expedition Tours', desc: 'Capture stunning landscapes, ancient architecture, and vibrant street life. Our guides know the best viewpoints and golden-hour locations across the region.' }
+                        ],
+                        includes: ['Expert English-speaking guides', 'Handpicked boutique & luxury hotels', 'All internal transport & transfers', 'Cultural activity bookings', 'Personalized itinerary planning', 'Support with payment configuration', 'VPN configuration']
+                    },
+                    combined: { tag: 'Business & Leisure', title: 'Your Journey, Your Way', desc: 'From bazaars to factories, we design trips that combine the best of both worlds.', features: ['Mountain Landscapes', 'Factory Visits', 'Food Experiences', 'Business Meetings', 'Cultural Adventures', 'Trade Fairs', 'Premium Hotels', 'Guides & Translators'], gallery: 'Explore Destinations' },
+                    events: { tag: 'Event Planning', title: 'Celebrate on the Silk Road', desc: 'Create unforgettable memories with events in Central Asia. We handle everything: venue, décor, photographers, registration, and more.', types: [
+                        { name: 'Weddings', desc: 'Destination weddings' }, { name: 'Proposals', desc: 'Engagement proposals' },
+                        { name: 'Private Parties', desc: 'Birthdays, anniversaries' }, { name: 'Festivals', desc: 'Nowruz, Eid celebrations' },
+                        { name: 'Corporate', desc: 'Retreats, conferences' }, { name: 'Culinary', desc: 'Food tours, cooking' }
+                    ], gallery: 'Event Venues' },
+                    destinations: { title: 'The Silk Road Awaits', subtitle: 'Follow the ancient trade routes through some of the most spectacular landscapes in the world' }, cta: 'Plan Your Trip'
+                }},
+                digital: {
+                    tag: 'Digital Services', title: 'Digital Presence & Strategy',
+                    subtitle: 'Websites, social media, and digital strategy for international and Chinese markets',
+                    international: {
+                        title: 'International Web & Social Media',
+                        desc: 'We build modern, high-performance websites and manage social media strategies tailored for international audiences. From SEO-optimized e-commerce platforms to brand identity and content calendars, we help your business stand out globally.',
+                        features: ['Custom website development', 'Social media strategy & management', 'Brand identity & content creation', 'SEO & performance optimization', 'E-commerce integration', 'Analytics & reporting']
+                    },
+                    china: {
+                        title: 'Chinese Web Presence',
+                        desc: 'China\'s internet operates under strict regulations — standard websites risk being blocked or inaccessible. We create websites fully compliant with Chinese internet standards, hosted on approved infrastructure, ensuring your brand reaches Chinese customers without any risk of being banned or throttled.',
+                        features: ['ICP-compliant website hosting', 'WeChat & Baidu ecosystem integration', 'Mandarin-native content & design', 'Great Firewall compatible infrastructure', 'Chinese payment gateway integration', 'Local CDN for fast loading speeds']
+                    },
+                    outbound: {
+                        title: 'Chinese Brands Going Global',
+                        desc: 'Help Chinese companies reach international customers with professional websites and social media built for Western and global audiences. We bridge the cultural gap with localized messaging, international platforms, and marketing strategies that resonate outside China.',
+                        features: ['Multi-language website localization', 'Instagram, Facebook, TikTok strategy', 'Cross-cultural brand positioning', 'Google Ads & international SEO', 'Amazon & marketplace integration', 'Global payment solutions']
+                    }
+                },
+                companySetup: {
+                    tag: 'Company & Immigration', title: 'Establish Your Business Abroad',
+                    subtitle: 'End-to-end support for company formation and residency in Central Asia and Europe',
+                    desc: 'Whether you want to open a new branch, register a company, or relocate your team, we provide full support for business incorporation and immigration procedures in key markets across Central Asia and Europe.',
+                    services: [
+                        { title: 'Company Registration', desc: 'Full incorporation services including business name registration, legal structure advice, tax ID setup, and regulatory compliance in Kazakhstan, Uzbekistan, Kyrgyzstan, and select EU countries.' },
+                        { title: 'Visa & Immigration Support', desc: 'Work permits, business visas, residency applications, and family reunification procedures. We guide you through every step of the immigration process with local legal partners.' },
+                        { title: 'Office & Infrastructure Setup', desc: 'Find and lease office space, set up local bank accounts, hire initial staff, and establish essential business infrastructure in your target market.' },
+                        { title: 'Legal & Tax Advisory', desc: 'Navigate local regulations, tax obligations, and compliance requirements. We connect you with trusted legal advisors who specialize in foreign business operations.' }
+                    ],
+                    regions: ['Kazakhstan', 'Uzbekistan', 'Kyrgyzstan', 'Germany', 'Italy', 'Poland'],
+                    cta: 'Get Started'
+                },
+                careers: { tag: 'Careers', title: 'Join Our Team', subtitle: 'Be part of our growing company.', cta: 'View Positions', page: {
+                    heroTitle: 'Work With Us', heroSubtitle: 'Help us build bridges between markets.',
+                    noPositions: { title: 'No Open Positions', desc: 'We\'re always looking for talented individuals.', cta: 'Send CV to:', email: 'careers@c-connect.it' },
+                    benefits: { title: 'Why Work With Us', items: ['Global Environment', 'Growth Opportunities', 'Collaborative Culture', 'Innovation Focus'] }
+                }},
+                joinTeam: { tag: 'Join Us', title: 'Build Your Career', desc: 'Explore opportunities to grow with C-Connect.', cta: 'View Careers' },
+                otherServicesPage: { heroTitle: 'Additional Services', heroSubtitle: 'Beyond trade and logistics — we help you build your digital presence and establish your company abroad.', digitalBrief: 'Professional websites, social media strategy, and digital marketing for international and Chinese markets.', companyBrief: 'Company registration, visa support, and full business setup in Central Asia and Europe.', exploreCta: 'Learn More' },
+                otherServicesPreview: { tag: 'More Services', title: 'Beyond Trade & Logistics', desc: 'From digital presence and marketing to company formation and immigration — we support your business at every stage.', cta: 'Explore All Services' },
+                contact: { tag: 'Get Started', title: "Let's Build Your Bridge", subtitle: 'Tell us about your requirements.', form: { name: 'Name', email: 'Email', company: 'Company', service: 'Service', serviceOptions: ['Select...', 'Logistics', 'Trade', 'Integrated', 'Travel', 'Events'], message: 'Message', submit: 'Send Message', sending: 'Sending...', success: 'Thank you! We\'ll contact you within 24 hours.', error: 'Error. Please try again.' }, info: { email: 'info@c-connect.it', location: 'Xinjiang, China & Georgia', response: '24h Response', languages: 'EN, DE, 中文, IT, RU', noWhatsApp: '(No WhatsApp)' }},
+                footer: { tagline: 'Connecting China & Central Asia to the World', copyright: '© 2025-2026 C-Connect' }
+            }
+        };
+        translations.de = {
+            nav: { home: 'Startseite', about: 'Über uns', services: 'Import-Export Handel', travel: 'Geschäftsreise-Services', otherServices: 'Weitere Dienste', careers: 'Karriere', contact: 'Kontakt', cta: 'Loslegen' },
+            hero: { badge: 'Ihre Brücke zu globalen Märkten', title: 'Verbinden Sie Ihr Unternehmen mit', highlight: 'Unbegrenzten Möglichkeiten', subtitle: 'Wir vereinfachen den internationalen Handel zwischen China, Zentralasien und dem Rest der Welt.', cta1: 'Starten Sie Ihre Reise', cta2: 'Mehr erfahren', stats: [{ value: '50%', label: 'Schneller als See' }, { value: '7-15', label: 'Tage nach Europa' }, { value: '40+', label: 'Länder' }] },
+            report: { promo: { title: 'Export-Machbarkeitsanalyse & Angebot', price: '€150', subtitle: 'UNVERBINDLICH.', desc: 'Erhalten Sie einen detaillierten Bericht über Machbarkeit, Zeitpläne und eine strategische Roadmap', cta: 'Jetzt Report anfordern' }, section: { tag: 'Technischer Report', title: 'Detaillierter Bericht', subtitle: 'Importieren oder exportieren Sie mit Vertrauen', desc1: 'Möchten Sie mit Sicherheit importieren oder exportieren? Fordern Sie unseren personalisierten Technischen Report an: eine umfassende Analyse mit Produktangeboten, Logistikkosten und betrieblicher Machbarkeit.', desc2: 'Mit einer Investition ab nur €150 erhalten Sie eine genaue Momentaufnahme des aktuellen Marktes. Außerdem: Wenn Sie sich innerhalb von 30 Tagen für uns entscheiden, wird der Report-Preis vollständig als Bonus auf Ihre Bestellung angerechnet.', desc3: 'Planen Sie Ihr Business jetzt ohne Überraschungen. Unser Report bietet den Schutz, den Sie brauchen: Kostenanalyse, Währungsschwankungen und Logistik – alles in einem technischen Dokument.', cta: 'Report anfordern', guarantee: '30-Tage-Geld-zurück-Garantie bei Zusammenarbeit' }, price: '€150', oldPrice: '€300', tagline: 'UNVERBINDLICH.' },
+            benefits: { tag: 'Warum wir', title: 'Der C-Connect Vorteil', subtitle: 'Wir verwandeln komplexen internationalen Handel in einfache Partnerschaften', items: [
+                { title: 'Volle Transparenz', desc: 'Echtzeit-Tracking, klare Preise. Keine versteckten Kosten.', highlight: true }, { title: 'Risikominimierung', desc: 'Volle Compliance, Qualitätsprüfungen, Versicherung.', highlight: true },
+                { title: 'Geschwindigkeit', desc: 'Lieferzeiten halbieren mit optimierten Routen.' }, { title: 'Kosteneffizienz', desc: 'Bis zu 30% bei Logistikkosten sparen.' },
+                { title: 'Lokale Expertise', desc: 'Teams vor Ort in allen beteiligten Ländern.' }, { title: 'Rundum-Support', desc: 'Fulfillment, EU-basierte Lagerhaltung und ein Partner für jeden Bedarf — von der Beschaffung bis zur letzten Meile.' }
+            ]},
+            routes: { tag: 'Strategische Routen', title: 'Das Xinjiang-Tor', subtitle: 'China und Zentralasien mit globalen Märkten verbinden', cards: [
+                { region: 'Zentralasien', countries: 'Kasachstan, Usbekistan, Kirgisistan', time: '7-12 Tage', benefit: 'Direkt über Khorgos', featured: false },
+                { region: 'Europa', countries: 'Deutschland, Polen, Frankreich, Italien', time: '7-15 Tage', benefit: '50% schneller als See', featured: true },
+                { region: 'Naher Osten', countries: 'VAE, Saudi-Arabien, Iran', time: '17-22 Tage', benefit: 'Schiene-Straße-Routen', featured: false },
+                { region: 'Afrika', countries: 'Kenia, Ägypten, Südafrika', time: '20-28 Tage', benefit: 'Multimodale Lösungen', featured: false }
+            ]},
+            services: { tag: 'Import-Export Handelsdienstleistungen', title: 'Komplette Handelslösungen', subtitle: 'Logistik, Handelsunterstützung oder beides', tabs: [{ id: 'logistics', label: 'Logistik', idx: 0 }, { id: 'trade', label: 'Handel', idx: 1 }, { id: 'integrated', label: 'Komplett-Service', idx: 2 }],
+                logistics: { title: 'Grenzüberschreitende Logistik', desc: 'Wir transportieren Ihre Waren schnell und zuverlässig.', features: ['Multimodaler Transport', 'Zollabwicklung', 'Zolllager', 'Echtzeit-Tracking', 'Kühlkette', 'Gefahrgut'], benefit: 'Fokus auf Ihr Geschäft' },
+                trade: { title: 'Grenzüberschreitender Handel', desc: 'Experten-Sourcing und Lieferantenmanagement.', features: ['Lieferantensuche', 'Preisverhandlung', 'Qualitätskontrolle', 'Zahlungsabwicklung', 'Compliance', 'Konsolidierung'], benefit: 'Neue Lieferanten finden' },
+                integrated: { title: 'Komplett-Service & Fulfillment', desc: 'Handel, Logistik und Fulfillment aus einer Hand. Wir lagern Ihre Waren in unserem europäischen Lagernetzwerk, übernehmen die Auftragsabwicklung und die letzte Meile — damit Sie grenzenlos verkaufen können.', features: ['Europäische Lagerhaltung & Stocking', 'Fulfillment & Pick-and-Pack', 'Vereinfachte Kommunikation', 'Konsolidierte Zahlungen', 'Risikomanagement', 'Persönlicher Account-Manager'], benefit: 'Global verkaufen, lokal liefern' }
+            },
+            industries: { tag: 'Branchen', title: 'Branchenerfahrung', showMore: 'Alle anzeigen', showLess: 'Weniger', items: [
+                { name: 'Automotive', desc: 'EVs, Ersatzteile' }, { name: 'Kräuter & Nahrungsergänzung', desc: 'Phytotherapie' },
+                { name: 'Kosmetik', desc: 'Hautpflege, OEM' }, { name: 'Gesundheitswesen', desc: 'Medizinprodukte' },
+                { name: 'Green Tech', desc: 'Solar, Batterien' }, { name: 'Fulfillment & 3PL', desc: 'Lagerhaltung' },
+                { name: 'Landwirtschaft', desc: 'Produkte, Nüsse' }, { name: 'Textilien', desc: 'Baumwolle, Bekleidung' },
+                { name: 'Elektronik', desc: 'Consumer Tech' }, { name: 'Luxusgüter', desc: 'Hochwertige Waren' },
+                { name: 'Mode', desc: 'Kleidung, Accessoires' }, { name: 'Maschinenbau', desc: 'Industrieausrüstung' }
+            ]},
+            travel: { tag: 'Geschäftsreise-Services', title: 'Entdecken Sie die Seidenstraße', subtitle: 'Unvergessliche Reisen durch Xinjiang und Zentralasien', cta: 'Reiseangebote entdecken', page: {
+                heroTitle: 'Reisen & Erlebnisse', heroSubtitle: 'Abenteuer, Kultur oder Business – wir gestalten maßgeschneiderte Reisen entlang der alten Seidenstraße.',
+                business: { tag: 'Geschäftsreisen', title: 'Strategische Geschäftsreisen', desc: 'Unsere Geschäftsreisen helfen Ihnen, echte Verbindungen zu Lieferanten, Herstellern und Händlern in China und Zentralasien aufzubauen. Wir kümmern uns um jedes Detail.',
+                    objectives: [
+                        { title: 'Fabrik- & Lieferantenbesuche', desc: 'Besichtigen Sie Produktionsstätten, prüfen Sie Qualität vor Ort und verhandeln Sie direkt mit Herstellern. Wir organisieren Besuche nach Ihrer Produktkategorie.' },
+                        { title: 'Messebesuche', desc: 'Zugang zu großen Messen wie Canton Fair, Urumqi-Handelsmesse und zentralasiatischen Events. Wir organisieren Tickets, Dolmetscher und Folgetreffen.' },
+                        { title: 'Marktforschung & Scouting', desc: 'Erkunden Sie Großhandelsmärkte, bewerten Sie lokale Nachfrage und identifizieren Sie Chancen mit Echtzeit-Marktintelligenz.' },
+                        { title: 'Partnerschaftsentwicklung', desc: 'Treffen Sie potenzielle Geschäftspartner, Handelsämter und Logistikanbieter. Wir arrangieren formelle Meetings mit qualifizierten Gegenparteien.' }
+                    ],
+                    includes: ['Persönlicher Business-Dolmetscher', 'Vorab organisierte Termine', 'Transport & Premium-Hotels', 'Echtzeit-Support & lokale SIM-Karte', 'Nachbereitungsbericht', 'Unterstützung bei Zahlungskonfiguration', 'VPN-Konfiguration']
+                },
+                leisure: { tag: 'Freizeit & Kultur', title: 'Unvergessliche Erlebnisse', desc: 'Entdecken Sie atemberaubende Landschaften und das reiche kulturelle Erbe der Seidenstraße. Von schneebedeckten Bergen bis zu alten Basaren.',
+                    objectives: [
+                        { title: 'Seidenstraße-Kulturtouren', desc: 'Wandeln Sie auf den Spuren von Marco Polo durch antike Städte wie Kashgar, Samarkand und Buchara. UNESCO-Welterbestätten, jahrhundertealte Moscheen und lebhafte Basare.' },
+                        { title: 'Berg- & Naturabenteuer', desc: 'Wandern Sie durch das Tian-Shan-Gebirge, campen Sie an kristallklaren Seen und erleben Sie die weite Taklamakan-Wüste.' },
+                        { title: 'Kulinarik & Kulturerlebnis', desc: 'Kosten Sie authentische uigurische Küche, lernen Sie traditionelles Kochen und erleben Sie nomadische Gastfreundschaft in Jurten.' },
+                        { title: 'Fotografie- & Expeditionstouren', desc: 'Fangen Sie atemberaubende Landschaften und lebhaftes Straßenleben ein. Unsere Guides kennen die besten Aussichtspunkte.' }
+                    ],
+                    includes: ['Englischsprachige Reiseführer', 'Ausgewählte Boutique- & Luxushotels', 'Alle Transfers & Transport', 'Kulturelle Aktivitäten', 'Personalisierte Reiseplanung', 'Unterstützung bei Zahlungskonfiguration', 'VPN-Konfiguration']
+                },
+                combined: { tag: 'Business & Freizeit', title: 'Ihre Reise, Ihr Weg', desc: 'Von Basaren bis Fabriken – wir planen Reisen, die das Beste beider Welten verbinden.', features: ['Berglandschaften', 'Fabrikbesuche', 'Kulinarische Erlebnisse', 'Business-Meetings', 'Kulturelle Abenteuer', 'Messen', 'Premium-Hotels', 'Guides & Übersetzer'], gallery: 'Destinationen entdecken' },
+                events: { tag: 'Eventplanung', title: 'Feiern auf der Seidenstraße', desc: 'Unvergessliche Erinnerungen mit Events in Zentralasien.', types: [
+                    { name: 'Hochzeiten', desc: 'Destination-Hochzeiten' }, { name: 'Heiratsanträge', desc: 'Verlobungsanträge' },
+                    { name: 'Private Feiern', desc: 'Geburtstage, Jubiläen' }, { name: 'Feste', desc: 'Nowruz, Eid-Feiern' },
+                    { name: 'Firmenfeiern', desc: 'Retreats, Konferenzen' }, { name: 'Kulinarik', desc: 'Food-Touren, Kochen' }
+                ], gallery: 'Event-Locations' },
+                destinations: { title: 'Die Seidenstraße erwartet Sie', subtitle: 'Folgen Sie den alten Handelsrouten durch einige der spektakulärsten Landschaften der Welt' }, cta: 'Reise planen'
+            }},
+            digital: {
+                tag: 'Digitale Dienste', title: 'Digitale Präsenz & Strategie',
+                subtitle: 'Websites, Social Media und Digitalstrategie für internationale und chinesische Märkte',
+                international: { title: 'Internationale Web- & Social-Media-Dienste', desc: 'Wir erstellen moderne, leistungsstarke Websites und entwickeln Social-Media-Strategien für internationale Zielgruppen. Von SEO-optimierten E-Commerce-Plattformen bis zur Markenidentität.', features: ['Individuelle Webentwicklung', 'Social-Media-Strategie & Management', 'Markenidentität & Content-Erstellung', 'SEO & Performance-Optimierung', 'E-Commerce-Integration', 'Analytics & Reporting'] },
+                china: { title: 'Chinesische Web-Präsenz', desc: 'Chinas Internet unterliegt strengen Vorschriften — herkömmliche Websites riskieren Sperrung. Wir erstellen Websites, die vollständig den chinesischen Internetstandards entsprechen und auf genehmigter Infrastruktur gehostet werden.', features: ['ICP-konforme Hosting-Lösung', 'WeChat & Baidu Integration', 'Muttersprachlicher Content & Design', 'Great-Firewall-kompatibel', 'Chinesische Zahlungssysteme', 'Lokales CDN für schnelle Ladezeiten'] },
+                outbound: { title: 'Chinesische Marken weltweit', desc: 'Wir helfen chinesischen Unternehmen, internationale Kunden mit professionellen Websites und Social Media zu erreichen — kulturell angepasst für westliche Märkte.', features: ['Mehrsprachige Lokalisierung', 'Instagram, Facebook, TikTok Strategie', 'Interkulturelle Markenpositionierung', 'Google Ads & internationales SEO', 'Amazon & Marktplatz-Integration', 'Globale Zahlungslösungen'] }
+            },
+            companySetup: {
+                tag: 'Firmengründung & Immigration', title: 'Gründen Sie Ihr Unternehmen im Ausland',
+                subtitle: 'Rundum-Support für Firmengründung und Aufenthalt in Zentralasien und Europa',
+                desc: 'Ob Sie eine Niederlassung eröffnen, ein Unternehmen registrieren oder Ihr Team umziehen möchten — wir bieten volle Unterstützung für Firmengründung und Immigration.',
+                services: [
+                    { title: 'Firmenregistrierung', desc: 'Vollständige Gründungsdienste: Namensregistrierung, Rechtsformberatung, Steuer-ID und regulatorische Compliance in Kasachstan, Usbekistan, Kirgisistan und ausgewählten EU-Ländern.' },
+                    { title: 'Visa- & Immigrationsunterstützung', desc: 'Arbeitserlaubnisse, Geschäftsvisa, Aufenthaltsanträge und Familiennachzug. Wir begleiten Sie mit lokalen Rechtspartnern.' },
+                    { title: 'Büro- & Infrastruktur-Setup', desc: 'Büroräume finden und mieten, lokale Bankkonten eröffnen, erstes Personal einstellen und Geschäftsinfrastruktur aufbauen.' },
+                    { title: 'Rechts- & Steuerberatung', desc: 'Navigation durch lokale Vorschriften, Steuerpflichten und Compliance. Wir verbinden Sie mit spezialisierten Rechtsberatern.' }
+                ],
+                regions: ['Kasachstan', 'Usbekistan', 'Kirgisistan', 'Deutschland', 'Italien', 'Polen'],
+                cta: 'Loslegen'
+            },
+            careers: { tag: 'Karriere', title: 'Werden Sie Teil unseres Teams', subtitle: 'Werden Sie Teil unseres wachsenden Unternehmens.', cta: 'Stellen ansehen', page: { heroTitle: 'Arbeiten Sie mit uns', heroSubtitle: 'Helfen Sie mit, Brücken zwischen Märkten zu bauen.', noPositions: { title: 'Keine offenen Stellen', desc: 'Wir suchen immer nach talentierten Personen.', cta: 'CV senden an:', email: 'careers@c-connect.it' }, benefits: { title: 'Warum bei uns arbeiten', items: ['Globales Umfeld', 'Wachstumschancen', 'Kollaborative Kultur', 'Innovationsfokus'] } }},
+            joinTeam: { tag: 'Mitmachen', title: 'Karriere aufbauen', desc: 'Entdecken Sie Möglichkeiten, mit C-Connect zu wachsen.', cta: 'Karriere ansehen' },
+            otherServicesPage: { heroTitle: 'Weitere Dienstleistungen', heroSubtitle: 'Über Handel und Logistik hinaus — wir helfen Ihnen, Ihre digitale Präsenz aufzubauen und Ihr Unternehmen im Ausland zu gründen.', digitalBrief: 'Professionelle Websites, Social-Media-Strategie und digitales Marketing für internationale und chinesische Märkte.', companyBrief: 'Firmenregistrierung, Visa-Support und komplette Geschäftseinrichtung in Zentralasien und Europa.', exploreCta: 'Mehr erfahren' },
+            otherServicesPreview: { tag: 'Weitere Dienste', title: 'Über Handel & Logistik hinaus', desc: 'Von digitaler Präsenz und Marketing bis hin zu Firmengründung und Immigration — wir unterstützen Ihr Business in jeder Phase.', cta: 'Alle Dienste entdecken' },
+            contact: { tag: 'Loslegen', title: 'Bauen wir Ihre Brücke', subtitle: 'Erzählen Sie uns von Ihren Anforderungen.', form: { name: 'Name', email: 'E-Mail', company: 'Unternehmen', service: 'Dienstleistung', serviceOptions: ['Auswählen...', 'Logistik', 'Handel', 'Integriert', 'Reisen', 'Events'], message: 'Nachricht', submit: 'Senden', sending: 'Wird gesendet...', success: 'Vielen Dank! Wir kontaktieren Sie innerhalb von 24 Stunden.', error: 'Fehler. Bitte versuchen Sie es erneut.' }, info: { email: 'info@c-connect.it', location: 'Xinjiang, China & Georgien', response: '24h Antwort', languages: 'EN, DE, 中文, IT, RU', noWhatsApp: '(Kein WhatsApp)' }},
+            footer: { tagline: 'China & Zentralasien mit der Welt verbinden', copyright: '© 2025-2026 C-Connect' }
+        };
+        translations.zh = {
+            nav: { home: '首页', about: '关于', services: '进出口贸易', travel: '商务旅行服务', otherServices: '其他服务', careers: '招聘', contact: '联系', cta: '开始' },
+            hero: { badge: '您通往全球市场的桥梁', title: '将您的业务连接到', highlight: '无限机遇', subtitle: '我们简化中国、中亚与世界其他地区之间的国际贸易。', cta1: '开始您的旅程', cta2: '了解更多', stats: [{ value: '50%', label: '比海运快' }, { value: '7-15', label: '天到欧洲' }, { value: '40+', label: '国家' }] },
+            report: { promo: { title: '出口可行性分析与报价', price: '€150', subtitle: '无义务。', desc: '获取详细报告，涵盖可行性、时间表和战略路线图', cta: '立即获取报告' }, section: { tag: '技术报告', title: '详细报告', subtitle: '自信地进口或出口', desc1: '您想自信地进口或出口吗？申请我们的个性化技术报告：包含产品报价、物流成本和运营可行性的全面分析。', desc2: '只需150欧元起的投资，您将获得当前市场的准确快照，让您能够凭借可靠数据向前迈进。此外，如果您在30天内决定与我们合作，报告费用将作为最终订单的奖励全额退还。', desc3: '立即规划您的业务，不再有意外。我们的报告提供您所需的保护：成本分析、汇率波动和物流，全部在一份技术文档中。', cta: '申请报告', guarantee: '30天内与我们合作可全额退款' }, price: '€150', oldPrice: '€300', tagline: '无义务。' },
+            benefits: { tag: '为什么选择我们', title: 'C-Connect 优势', subtitle: '我们将复杂的国际贸易转化为简单的合作伙伴关系', items: [
+                { title: '完全透明', desc: '实时追踪，价格清晰，无隐藏费用。', highlight: true }, { title: '风险控制', desc: '完全合规，质量检验，保险保障。', highlight: true },
+                { title: '快速上市', desc: '通过优化路线将交货时间缩短一半。' }, { title: '成本效益', desc: '物流成本节省高达30%。' },
+                { title: '本地专业知识', desc: '在所有相关国家都有本地团队。' }, { title: '全程支持', desc: '履约服务、欧洲仓储基地和专属合作伙伴满足您的每一个需求——从采购到最后一公里配送。' }
+            ]},
+            routes: { tag: '战略路线', title: '新疆门户', subtitle: '连接中国和中亚与全球市场', cards: [
+                { region: '中亚', countries: '哈萨克斯坦、乌兹别克斯坦、吉尔吉斯斯坦', time: '7-12天', benefit: '通过霍尔果斯直达', featured: false },
+                { region: '欧洲', countries: '德国、波兰、法国、意大利', time: '7-15天', benefit: '比海运快50%', featured: true },
+                { region: '中东', countries: '阿联酋、沙特阿拉伯、伊朗', time: '17-22天', benefit: '铁路公路联运', featured: false },
+                { region: '非洲', countries: '肯尼亚、埃及、南非', time: '20-28天', benefit: '多式联运解决方案', featured: false }
+            ]},
+            services: { tag: '进出口贸易服务', title: '完整贸易解决方案', subtitle: '物流、贸易支持或两者兼顾', tabs: [{ id: 'logistics', label: '物流', idx: 0 }, { id: 'trade', label: '贸易', idx: 1 }, { id: 'integrated', label: '全套服务', idx: 2 }],
+                logistics: { title: '跨境物流', desc: '我们快速可靠地运输您的货物。', features: ['多式联运', '清关', '保税仓库', '实时追踪', '冷链', '危险品'], benefit: '专注于您的业务' },
+                trade: { title: '跨境贸易', desc: '专业采购和供应商管理。', features: ['供应商寻源', '价格谈判', '质量控制', '支付处理', '合规', '整合'], benefit: '获取新供应商' },
+                integrated: { title: '全套服务与履约', desc: '贸易、物流和履约一站式服务。我们在欧洲仓储网络中存储您的货物，处理订单并管理最后一公里配送——让您无国界销售。', features: ['欧洲仓储与库存', '订单履约与拣包', '简化沟通', '合并支付', '风险管理', '专属客户经理'], benefit: '全球销售，本地配送' }
+            },
+            industries: { tag: '行业', title: '行业专长', showMore: '显示全部', showLess: '收起', items: [
+                { name: '汽车', desc: '电动车、零部件' }, { name: '草药与保健品', desc: '植物疗法' }, { name: '化妆品', desc: '护肤品、OEM' }, { name: '医疗', desc: '医疗器械' },
+                { name: '绿色科技', desc: '太阳能、电池' }, { name: '仓储与3PL', desc: '仓储服务' }, { name: '农业', desc: '农产品、坚果' }, { name: '纺织', desc: '棉花、服装' },
+                { name: '电子', desc: '消费电子' }, { name: '奢侈品', desc: '高价值商品' }, { name: '时尚', desc: '服装、配饰' }, { name: '机械', desc: '工业设备' }
+            ]},
+            travel: { tag: '商务旅行服务', title: '探索丝绸之路', subtitle: '穿越新疆和中亚的难忘旅程', cta: '探索旅行服务', page: {
+                heroTitle: '旅行与体验', heroSubtitle: '冒险、文化或商务 - 我们为您量身定制丝绸之路旅程。',
+                business: { tag: '商务旅行', title: '战略商务旅行', desc: '我们的商务旅行旨在帮助您与中国和中亚的供应商、制造商和经销商建立真实联系。我们处理每一个细节，让您专注于业务发展。',
+                    objectives: [
+                        { title: '工厂与供应商考察', desc: '参观生产设施，现场检验质量，直接与制造商谈判。我们根据您的产品类别预先筛选和安排访问。' },
+                        { title: '贸易展会参观', desc: '参加广交会、乌鲁木齐贸易博览会和中亚行业展会。我们安排门票、翻译和后续会议。' },
+                        { title: '市场调研与考察', desc: '探索批发市场，评估当地需求，通过实时市场情报识别商机。' },
+                        { title: '合作伙伴关系开发', desc: '与潜在商业伙伴、政府贸易机构和物流供应商会面。我们安排与合格对手方的正式会议。' }
+                    ],
+                    includes: ['专属商务翻译', '预先安排的会议日程', '地面交通和高端酒店', '实时支持和本地SIM卡', '出差后联系跟进报告', '支付配置支持', 'VPN配置']
+                },
+                leisure: { tag: '休闲与文化', title: '难忘的体验', desc: '探索丝绸之路令人叹为观止的风景和丰富的文化遗产。从雪山到古老的集市，每一次旅行都是穿越历史和自然奇观的旅程。',
+                    objectives: [
+                        { title: '丝绸之路文化之旅', desc: '沿着马可波罗的足迹穿越喀什、撒马尔罕和布哈拉等古城。参观联合国教科文组织世界遗产、百年清真寺和热闹的集市。' },
+                        { title: '山地与自然探险', desc: '徒步天山山脉，在赛里木湖和卡拉库勒湖畔露营，体验塔克拉玛干沙漠的壮阔景观。' },
+                        { title: '美食与文化沉浸', desc: '品尝地道的维吾尔美食，学习传统烹饪，参加当地节日，在哈萨克草原的蒙古包中体验游牧民族的热情好客。' },
+                        { title: '摄影与探险之旅', desc: '拍摄壮观的风景、古老的建筑和充满活力的街头生活。我们的导游了解整个地区最佳观景点。' }
+                    ],
+                    includes: ['专业英语导游', '精选精品和豪华酒店', '所有内部交通和接送', '文化活动预订', '个性化行程规划', '支付配置支持', 'VPN配置']
+                },
+                combined: { tag: '商务与休闲', title: '您的旅程，您做主', desc: '从集市到工厂，我们设计两全其美的旅行。', features: ['山地风光', '工厂参观', '美食体验', '商务会议', '文化探险', '贸易展会', '高级酒店', '导游与翻译'], gallery: '探索目的地' },
+                events: { tag: '活动策划', title: '在丝绸之路上庆祝', desc: '在中亚创造难忘的回忆。我们负责一切：场地、布置、摄影师、登记等。', types: [
+                    { name: '婚礼', desc: '目的地婚礼' }, { name: '求婚', desc: '订婚求婚' }, { name: '私人派对', desc: '生日、周年纪念' },
+                    { name: '节日', desc: '诺鲁孜节、开斋节' }, { name: '企业活动', desc: '团建、会议' }, { name: '美食', desc: '美食之旅、烹饪' }
+                ], gallery: '活动场地' },
+                destinations: { title: '丝绸之路在等待', subtitle: '沿着古老的贸易路线穿越世界上最壮观的风景' }, cta: '规划您的旅程'
+            }},
+            digital: {
+                tag: '数字服务', title: '数字化存在与战略',
+                subtitle: '面向国际和中国市场的网站、社交媒体和数字战略',
+                international: { title: '国际网站与社交媒体', desc: '我们为国际受众构建现代高性能网站并管理社交媒体策略。从SEO优化的电商平台到品牌标识和内容日历。', features: ['定制网站开发', '社交媒体策略与管理', '品牌标识与内容创作', 'SEO与性能优化', '电子商务集成', '数据分析与报告'] },
+                china: { title: '中国网络存在', desc: '中国互联网实行严格监管——普通网站有被封锁或无法访问的风险。我们创建完全符合中国互联网标准的网站，托管在经批准的基础设施上，确保您的品牌能够触达中国客户。', features: ['ICP合规网站托管', '微信与百度生态集成', '母语级中文内容与设计', '防火墙兼容基础设施', '中国支付网关集成', '本地CDN快速加载'] },
+                outbound: { title: '中国品牌出海', desc: '帮助中国企业通过专业网站和社交媒体接触国际客户——为西方和全球受众量身定制本地化营销。', features: ['多语言网站本地化', 'Instagram、Facebook、TikTok策略', '跨文化品牌定位', 'Google广告与国际SEO', '亚马逊与市场平台集成', '全球支付解决方案'] }
+            },
+            companySetup: {
+                tag: '公司设立与移民', title: '在海外建立您的企业',
+                subtitle: '中亚和欧洲公司注册和居留的全程支持',
+                desc: '无论您想开设新分公司、注册公司还是迁移团队，我们都为中亚和欧洲关键市场的企业注册和移民程序提供全面支持。',
+                services: [
+                    { title: '公司注册', desc: '完整的注册服务，包括商号注册、法律结构咨询、税号设置和监管合规——覆盖哈萨克斯坦、乌兹别克斯坦、吉尔吉斯斯坦和部分欧盟国家。' },
+                    { title: '签证与移民支持', desc: '工作许可、商务签证、居留申请和家庭团聚程序。我们与当地法律合作伙伴一起指导您完成移民过程的每一步。' },
+                    { title: '办公室与基础设施建设', desc: '寻找和租赁办公空间，开设当地银行账户，招聘初始员工，并在目标市场建立基本商业基础设施。' },
+                    { title: '法律与税务咨询', desc: '帮助您了解当地法规、税务义务和合规要求。我们将您与专门从事外商企业运营的可靠法律顾问联系。' }
+                ],
+                regions: ['哈萨克斯坦', '乌兹别克斯坦', '吉尔吉斯斯坦', '德国', '意大利', '波兰'],
+                cta: '开始咨询'
+            },
+            careers: { tag: '招聘', title: '加入我们', subtitle: '成为我们成长中公司的一员。', cta: '查看职位', page: { heroTitle: '与我们合作', heroSubtitle: '帮助建立市场之间的桥梁。', noPositions: { title: '暂无空缺职位', desc: '我们始终在寻找有才华的人才。', cta: '发送简历至：', email: 'careers@c-connect.it' }, benefits: { title: '为什么选择我们', items: ['全球化环境', '成长机会', '协作文化', '创新焦点'] } }},
+            joinTeam: { tag: '加入我们', title: '发展您的职业', desc: '探索与C-Connect一起成长的机会。', cta: '查看招聘' },
+            otherServicesPage: { heroTitle: '其他服务', heroSubtitle: '超越贸易和物流——我们帮助您建立数字化存在并在海外设立公司。', digitalBrief: '为国际和中国市场提供专业网站、社交媒体策略和数字营销。', companyBrief: '公司注册、签证支持以及在中亚和欧洲的完整商业设置。', exploreCta: '了解更多' },
+            otherServicesPreview: { tag: '更多服务', title: '超越贸易与物流', desc: '从数字化存在和营销到公司设立和移民——我们在每个阶段支持您的业务。', cta: '探索所有服务' },
+            contact: { tag: '开始', title: '让我们建立您的桥梁', subtitle: '告诉我们您的需求。', form: { name: '姓名', email: '邮箱', company: '公司', service: '服务', serviceOptions: ['请选择...', '物流', '贸易', '综合', '旅行', '活动'], message: '留言', submit: '发送', sending: '发送中...', success: '感谢您！我们将在24小时内与您联系。', error: '错误，请重试。' }, info: { email: 'info@c-connect.it', location: '中国新疆 & 格鲁吉亚', response: '24小时响应', languages: 'EN, DE, 中文, IT, RU', noWhatsApp: '(无WhatsApp)' }},
+            footer: { tagline: '连接中国和中亚与世界', copyright: '© 2025-2026 C-Connect' }
+        };
+        translations.it = {
+            nav: { home: 'Home', about: 'Chi siamo', services: 'Import-Export Trading', travel: "Servizi viaggi d'affari", otherServices: 'Altri servizi', careers: 'Lavora con noi', contact: 'Contatti', cta: 'Inizia' },
+            hero: { badge: 'Il tuo ponte verso i mercati globali', title: 'Connetti la tua azienda a', highlight: 'Opportunità illimitate', subtitle: 'Semplifichiamo il commercio internazionale tra Cina, Asia Centrale e il resto del mondo.', cta1: 'Inizia il tuo viaggio', cta2: 'Scopri di più', stats: [{ value: '50%', label: 'Più veloce del mare' }, { value: '7-15', label: "Giorni per l'Europa" }, { value: '40+', label: 'Paesi' }] },
+            report: { promo: { title: 'Analisi di Fattibilità Export & Preventivo', price: '€150', subtitle: 'SENZA IMPEGNO.', desc: 'Ricevi un report dettagliato su fattibilità, tempistiche e roadmap strategica', cta: 'Richiedi il tuo report' }, section: { tag: 'Report Tecnico', title: 'Report Dettagliato', subtitle: 'Importa o esporta con fiducia', desc1: "Vuoi importare o esportare con sicurezza? Richiedi il nostro Report Tecnico personalizzato: un'analisi completa che include quotazioni prodotto, costi logistici e fattibilità operativa.", desc2: 'Con un investimento a partire da soli €150, riceverai una fotografia accurata del mercato attuale, permettendoti di procedere con dati affidabili. Inoltre, se decidi di procedere con noi entro 30 giorni, il costo del report sarà completamente rimborsato come bonus sul tuo ordine finale.', desc3: 'Inizia a pianificare il tuo business ora senza sorprese. Il nostro Report offre la protezione di cui hai bisogno: analisi dei costi, fluttuazioni valutarie e logistica, tutto in un unico documento tecnico.', cta: 'Richiedi il Report', guarantee: 'Garanzia rimborso 30 giorni se procedi con noi' }, price: '€150', oldPrice: '€300', tagline: 'SENZA IMPEGNO.' },
+            benefits: { tag: 'Perché noi', title: 'Il vantaggio C-Connect', subtitle: 'Trasformiamo il commercio internazionale complesso in partnership semplici', items: [
+                { title: 'Totale trasparenza', desc: 'Tracking in tempo reale, prezzi chiari. Nessun costo nascosto.', highlight: true }, { title: 'Mitigazione del rischio', desc: 'Piena conformità, ispezioni qualità, assicurazione.', highlight: true },
+                { title: 'Velocità', desc: 'Dimezza i tempi di consegna con rotte ottimizzate.' }, { title: 'Efficienza dei costi', desc: 'Risparmia fino al 30% sui costi logistici.' },
+                { title: 'Esperienza locale', desc: 'Team locali in tutti i paesi coinvolti.' }, { title: 'Supporto completo', desc: 'Fulfillment, magazzinaggio in Europa e un partner dedicato per ogni esigenza — dall\'approvvigionamento alla consegna finale.' }
+            ]},
+            routes: { tag: 'Rotte strategiche', title: 'Il gateway dello Xinjiang', subtitle: 'Collegare Cina e Asia Centrale ai mercati globali', cards: [
+                { region: 'Asia Centrale', countries: 'Kazakistan, Uzbekistan, Kirghizistan', time: '7-12 giorni', benefit: 'Diretto via Khorgos', featured: false },
+                { region: 'Europa', countries: 'Germania, Polonia, Francia, Italia', time: '7-15 giorni', benefit: '50% più veloce del mare', featured: true },
+                { region: 'Medio Oriente', countries: 'EAU, Arabia Saudita, Iran', time: '17-22 giorni', benefit: 'Rotte ferro-gomma', featured: false },
+                { region: 'Africa', countries: 'Kenya, Egitto, Sudafrica', time: '20-28 giorni', benefit: 'Soluzioni multimodali', featured: false }
+            ]},
+            services: { tag: 'Servizi Import-Export', title: 'Soluzioni commerciali complete', subtitle: 'Logistica, supporto commerciale o entrambi', tabs: [{ id: 'logistics', label: 'Logistica', idx: 0 }, { id: 'trade', label: 'Trading', idx: 1 }, { id: 'integrated', label: 'Servizio completo', idx: 2 }],
+                logistics: { title: 'Logistica transfrontaliera', desc: 'Trasportiamo le tue merci con velocità e affidabilità.', features: ['Trasporto multimodale', 'Sdoganamento', 'Magazzino doganale', 'Tracking in tempo reale', 'Catena del freddo', 'Merci pericolose'], benefit: 'Concentrati sul tuo business' },
+                trade: { title: 'Trading transfrontaliero', desc: 'Sourcing esperto e gestione fornitori.', features: ['Ricerca fornitori', 'Negoziazione prezzi', 'Controllo qualità', 'Gestione pagamenti', 'Conformità', 'Consolidamento'], benefit: 'Accedi a nuovi fornitori' },
+                integrated: { title: 'Servizio completo e fulfillment', desc: 'Trading, logistica e fulfillment sotto un unico tetto. Stocchiamo le tue merci nella nostra rete di magazzini europei, gestiamo gli ordini e la consegna dell\'ultimo miglio — per vendere senza confini.', features: ['Magazzinaggio e stoccaggio in Europa', 'Fulfillment e pick-and-pack', 'Comunicazione semplificata', 'Pagamenti consolidati', 'Gestione rischi', 'Account manager dedicato'], benefit: 'Vendi globalmente, consegna localmente' }
+            },
+            industries: { tag: 'Settori', title: 'Esperienza settoriale', showMore: 'Mostra tutti', showLess: 'Mostra meno', items: [
+                { name: 'Automotive', desc: 'EV, ricambi' }, { name: 'Erbe e integratori', desc: 'Fitoterapia' }, { name: 'Cosmetici', desc: 'Skincare, OEM' }, { name: 'Sanità', desc: 'Dispositivi medici' },
+                { name: 'Green Tech', desc: 'Solare, batterie' }, { name: 'Fulfillment e 3PL', desc: 'Magazzinaggio' }, { name: 'Agricoltura', desc: 'Prodotti, frutta secca' }, { name: 'Tessile', desc: 'Cotone, abbigliamento' },
+                { name: 'Elettronica', desc: 'Consumer tech' }, { name: 'Beni di lusso', desc: 'Articoli di alto valore' }, { name: 'Moda', desc: 'Abbigliamento, accessori' }, { name: 'Macchinari', desc: 'Attrezzature industriali' }
+            ]},
+            travel: { tag: "Servizi viaggi d'affari", title: 'Scopri la Via della Seta', subtitle: 'Viaggi indimenticabili attraverso Xinjiang e Asia Centrale', cta: 'Esplora i servizi di viaggio', page: {
+                heroTitle: 'Viaggi ed esperienze', heroSubtitle: 'Avventura, cultura o business — creiamo viaggi personalizzati lungo l\'antica Via della Seta.',
+                business: { tag: 'Viaggi d\'affari', title: 'Viaggi d\'affari strategici', desc: 'I nostri viaggi d\'affari sono progettati per aiutarvi a stabilire connessioni reali con fornitori, produttori e distributori in Cina e Asia Centrale. Ci occupiamo di ogni dettaglio.',
+                    objectives: [
+                        { title: 'Visite a fabbriche e fornitori', desc: 'Visitate gli stabilimenti produttivi, ispezionate la qualità sul posto e negoziate direttamente con i produttori. Pre-selezioniamo e organizziamo le visite in base alla vostra categoria merceologica.' },
+                        { title: 'Partecipazione a fiere', desc: 'Accesso alle principali fiere come Canton Fair, Expo di Urumqi ed eventi dell\'Asia Centrale. Gestiamo biglietti, interpretariato e incontri di follow-up.' },
+                        { title: 'Ricerca di mercato e scouting', desc: 'Esplorate i mercati all\'ingrosso, valutate la domanda locale e identificate opportunità con intelligence di mercato in tempo reale.' },
+                        { title: 'Sviluppo partnership', desc: 'Incontrate potenziali partner commerciali, uffici commerciali governativi e fornitori di logistica. Organizziamo incontri formali con controparti qualificate.' }
+                    ],
+                    includes: ['Interprete business dedicato', 'Calendario incontri pre-organizzato', 'Trasporto e hotel premium', 'Supporto in tempo reale e SIM locale', 'Report di follow-up post-viaggio', 'Supporto configurazione pagamenti', 'Configurazione VPN']
+                },
+                leisure: { tag: 'Tempo libero e cultura', title: 'Esperienze indimenticabili', desc: 'Scoprite paesaggi mozzafiato e il ricco patrimonio culturale della Via della Seta. Dalle montagne innevate agli antichi bazar, ogni viaggio è un percorso attraverso storia e meraviglie naturali.',
+                    objectives: [
+                        { title: 'Tour culturali della Via della Seta', desc: 'Seguite le orme di Marco Polo attraverso antiche città come Kashgar, Samarcanda e Bukhara. Siti UNESCO, moschee centenarie e vivaci bazar.' },
+                        { title: 'Avventure in montagna e natura', desc: 'Trekking nelle montagne del Tian Shan, campeggio presso laghi cristallini come Sayram e Karakul, e i paesaggi del deserto del Taklamakan.' },
+                        { title: 'Immersione culinaria e culturale', desc: 'Gustate l\'autentica cucina uigura, imparate la cucina tradizionale, partecipate alle feste locali e vivete l\'ospitalità nomade nelle yurte della steppa kazaka.' },
+                        { title: 'Tour fotografici e spedizioni', desc: 'Catturate paesaggi mozzafiato, architettura antica e vivace vita di strada. Le nostre guide conoscono i migliori punti panoramici della regione.' }
+                    ],
+                    includes: ['Guide esperte anglofone', 'Hotel boutique e di lusso selezionati', 'Tutti i trasferimenti interni', 'Prenotazione attività culturali', 'Pianificazione itinerario personalizzato', 'Supporto configurazione pagamenti', 'Configurazione VPN']
+                },
+                combined: { tag: 'Business e tempo libero', title: 'Il tuo viaggio, a modo tuo', desc: 'Dai bazar alle fabbriche, progettiamo viaggi che combinano il meglio di entrambi i mondi.', features: ['Paesaggi montani', 'Visite in fabbrica', 'Esperienze culinarie', 'Meeting di lavoro', 'Avventure culturali', 'Fiere', 'Hotel premium', 'Guide e interpreti'], gallery: 'Esplora le destinazioni' },
+                events: { tag: 'Organizzazione eventi', title: 'Celebra sulla Via della Seta', desc: 'Crea ricordi indimenticabili con eventi in Asia Centrale.', types: [
+                    { name: 'Matrimoni', desc: 'Destination wedding' }, { name: 'Proposte', desc: 'Proposte di fidanzamento' }, { name: 'Feste private', desc: 'Compleanni, anniversari' },
+                    { name: 'Festività', desc: 'Nowruz, Eid' }, { name: 'Corporate', desc: 'Ritiri, conferenze' }, { name: 'Culinaria', desc: 'Food tour, cooking' }
+                ], gallery: 'Location eventi' },
+                destinations: { title: 'La Via della Seta ti aspetta', subtitle: 'Segui le antiche rotte commerciali attraverso alcuni dei paesaggi più spettacolari del mondo' }, cta: 'Pianifica il tuo viaggio'
+            }},
+            digital: {
+                tag: 'Servizi digitali', title: 'Presenza digitale e strategia',
+                subtitle: 'Siti web, social media e strategia digitale per mercati internazionali e cinesi',
+                international: { title: 'Web e social media internazionali', desc: 'Creiamo siti web moderni e ad alte prestazioni e gestiamo strategie social media per il pubblico internazionale. Da piattaforme e-commerce ottimizzate SEO all\'identità del brand.', features: ['Sviluppo web personalizzato', 'Strategia e gestione social media', 'Identità del brand e creazione contenuti', 'SEO e ottimizzazione prestazioni', 'Integrazione e-commerce', 'Analytics e reportistica'] },
+                china: { title: 'Presenza web in Cina', desc: 'L\'internet cinese opera sotto regolamentazioni rigide — i siti standard rischiano di essere bloccati o inaccessibili. Creiamo siti conformi agli standard cinesi, ospitati su infrastrutture approvate, garantendo che il vostro brand raggiunga i clienti cinesi.', features: ['Hosting conforme ICP', 'Integrazione ecosistema WeChat e Baidu', 'Contenuti e design in mandarino nativo', 'Infrastruttura compatibile Great Firewall', 'Integrazione gateway di pagamento cinesi', 'CDN locale per caricamento veloce'] },
+                outbound: { title: 'Brand cinesi nel mondo', desc: 'Aiutiamo le aziende cinesi a raggiungere clienti internazionali con siti web e social media professionali costruiti per il pubblico occidentale e globale.', features: ['Localizzazione multilingue', 'Strategia Instagram, Facebook, TikTok', 'Posizionamento brand cross-culturale', 'Google Ads e SEO internazionale', 'Integrazione Amazon e marketplace', 'Soluzioni di pagamento globali'] }
+            },
+            companySetup: {
+                tag: 'Costituzione aziendale e immigrazione', title: 'Avvia la tua azienda all\'estero',
+                subtitle: 'Supporto completo per la costituzione aziendale e la residenza in Asia Centrale ed Europa',
+                desc: 'Che vogliate aprire una nuova filiale, registrare un\'azienda o trasferire il vostro team, forniamo supporto completo per l\'incorporazione aziendale e le procedure di immigrazione.',
+                services: [
+                    { title: 'Registrazione aziendale', desc: 'Servizi di incorporazione completi: registrazione della ragione sociale, consulenza sulla struttura legale, codice fiscale e conformità normativa in Kazakhstan, Uzbekistan, Kirghizistan e paesi UE selezionati.' },
+                    { title: 'Supporto visti e immigrazione', desc: 'Permessi di lavoro, visti business, domande di residenza e ricongiungimento familiare. Vi guidiamo con partner legali locali.' },
+                    { title: 'Setup ufficio e infrastruttura', desc: 'Trovare e affittare spazi ufficio, aprire conti bancari locali, assumere personale iniziale e stabilire infrastrutture aziendali essenziali.' },
+                    { title: 'Consulenza legale e fiscale', desc: 'Navigare nelle normative locali, obblighi fiscali e requisiti di conformità. Vi colleghiamo con consulenti legali specializzati in operazioni aziendali estere.' }
+                ],
+                regions: ['Kazakhstan', 'Uzbekistan', 'Kirghizistan', 'Germania', 'Italia', 'Polonia'],
+                cta: 'Inizia ora'
+            },
+            careers: { tag: 'Lavora con noi', title: 'Unisciti al nostro team', subtitle: 'Entra a far parte della nostra azienda in crescita.', cta: 'Vedi posizioni', page: { heroTitle: 'Lavora con noi', heroSubtitle: 'Aiutaci a costruire ponti tra i mercati.', noPositions: { title: 'Nessuna posizione aperta', desc: 'Siamo sempre alla ricerca di persone di talento.', cta: 'Invia CV a:', email: 'careers@c-connect.it' }, benefits: { title: 'Perché lavorare con noi', items: ['Ambiente globale', 'Opportunità di crescita', 'Cultura collaborativa', "Focus sull'innovazione"] } }},
+            joinTeam: { tag: 'Unisciti a noi', title: 'Costruisci la tua carriera', desc: 'Esplora le opportunità di crescere con C-Connect.', cta: 'Vedi carriere' },
+            otherServicesPage: { heroTitle: 'Altri servizi', heroSubtitle: 'Oltre il commercio e la logistica — ti aiutiamo a costruire la tua presenza digitale e ad avviare la tua azienda all\'estero.', digitalBrief: 'Siti web professionali, strategia social media e marketing digitale per mercati internazionali e cinesi.', companyBrief: 'Registrazione aziendale, supporto visti e setup completo in Asia Centrale ed Europa.', exploreCta: 'Scopri di più' },
+            otherServicesPreview: { tag: 'Altri servizi', title: 'Oltre il commercio e la logistica', desc: 'Dalla presenza digitale e marketing alla costituzione aziendale e immigrazione — supportiamo il tuo business in ogni fase.', cta: 'Esplora tutti i servizi' },
+            contact: { tag: 'Inizia', title: 'Costruiamo il tuo ponte', subtitle: 'Parlaci delle tue esigenze.', form: { name: 'Nome', email: 'Email', company: 'Azienda', service: 'Servizio', serviceOptions: ['Seleziona...', 'Logistica', 'Trading', 'Integrato', 'Viaggi', 'Eventi'], message: 'Messaggio', submit: 'Invia', sending: 'Invio in corso...', success: 'Grazie! Ti contatteremo entro 24 ore.', error: 'Errore. Riprova.' }, info: { email: 'info@c-connect.it', location: 'Xinjiang, Cina & Georgia', response: 'Risposta 24h', languages: 'EN, DE, 中文, IT, RU', noWhatsApp: '(No WhatsApp)' }},
+            footer: { tagline: 'Collegare Cina e Asia Centrale al mondo', copyright: '© 2025-2026 C-Connect' }
+        };
+        translations.ru = {
+            nav: { home: 'Главная', about: 'О нас', services: 'Импорт-Экспорт', travel: 'Услуги деловых поездок', otherServices: 'Другие услуги', careers: 'Карьера', contact: 'Контакты', cta: 'Начать' },
+            hero: { badge: 'Ваш мост к мировым рынкам', title: 'Подключите свой бизнес к', highlight: 'Безграничным возможностям', subtitle: 'Мы упрощаем международную торговлю между Китаем, Центральной Азией и остальным миром.', cta1: 'Начните путь', cta2: 'Узнать больше', stats: [{ value: '50%', label: 'Быстрее моря' }, { value: '7-15', label: 'Дней до Европы' }, { value: '40+', label: 'Стран' }] },
+            report: { promo: { title: 'Анализ экспортной осуществимости и расчёт', price: '€150', subtitle: 'БЕЗ ОБЯЗАТЕЛЬСТВ.', desc: 'Получите детальный отчёт о осуществимости, сроках и стратегической дорожной карте', cta: 'Получить отчёт сейчас' }, section: { tag: 'Технический отчёт', title: 'Детальный отчёт', subtitle: 'Импорт или экспорт с уверенностью', desc1: 'Хотите импортировать или экспортировать с уверенностью? Закажите наш персонализированный Технический отчёт.', desc2: 'При инвестиции от €150 вы получите точный снимок текущего рынка. Если вы решите работать с нами в течение 30 дней, стоимость отчёта будет полностью возвращена.', desc3: 'Начните планировать свой бизнес сейчас без сюрпризов.', cta: 'Заказать отчёт', guarantee: '30-дневная гарантия возврата при сотрудничестве с нами' }, price: '€150', oldPrice: '€300', tagline: 'БЕЗ ОБЯЗАТЕЛЬСТВ.' },
+            benefits: { tag: 'Почему мы', title: 'Преимущество C-Connect', subtitle: 'Мы превращаем сложную международную торговлю в простое партнёрство', items: [
+                { title: 'Полная прозрачность', desc: 'Отслеживание в реальном времени, чёткие цены.', highlight: true }, { title: 'Снижение рисков', desc: 'Полное соответствие, проверка качества, страхование.', highlight: true },
+                { title: 'Скорость', desc: 'Сократите сроки доставки вдвое.' }, { title: 'Экономия', desc: 'Экономия до 30% на логистике.' },
+                { title: 'Местная экспертиза', desc: 'Команды на местах во всех странах.' }, { title: 'Полная поддержка', desc: 'Фулфилмент, складирование в Европе и выделенный партнёр для каждой потребности — от закупки до доставки последней мили.' }
+            ]},
+            routes: { tag: 'Стратегические маршруты', title: 'Врата Синьцзяна', subtitle: 'Соединяем Китай и Центральную Азию с мировыми рынками', cards: [
+                { region: 'Центральная Азия', countries: 'Казахстан, Узбекистан, Кыргызстан', time: '7-12 дней', benefit: 'Напрямую через Хоргос', featured: false },
+                { region: 'Европа', countries: 'Германия, Польша, Франция, Италия', time: '7-15 дней', benefit: 'На 50% быстрее моря', featured: true },
+                { region: 'Ближний Восток', countries: 'ОАЭ, Саудовская Аравия, Иран', time: '17-22 дня', benefit: 'Железнодорожно-автомобильные маршруты', featured: false },
+                { region: 'Африка', countries: 'Кения, Египет, ЮАР', time: '20-28 дней', benefit: 'Мультимодальные решения', featured: false }
+            ]},
+            services: { tag: 'Услуги импорта-экспорта', title: 'Комплексные торговые решения', subtitle: 'Логистика, торговая поддержка или всё вместе', tabs: [{ id: 'logistics', label: 'Логистика', idx: 0 }, { id: 'trade', label: 'Торговля', idx: 1 }, { id: 'integrated', label: 'Полный сервис', idx: 2 }],
+                logistics: { title: 'Трансграничная логистика', desc: 'Мы перевозим ваши грузы быстро и надёжно.', features: ['Мультимодальные перевозки', 'Таможенное оформление', 'Таможенный склад', 'Отслеживание', 'Холодовая цепь', 'Опасные грузы'], benefit: 'Сосредоточьтесь на бизнесе' },
+                trade: { title: 'Трансграничная торговля', desc: 'Экспертный поиск и управление поставщиками.', features: ['Поиск поставщиков', 'Переговоры о цене', 'Контроль качества', 'Обработка платежей', 'Соответствие', 'Консолидация'], benefit: 'Доступ к новым поставщикам' },
+                integrated: { title: 'Полный сервис и фулфилмент', desc: 'Торговля, логистика и фулфилмент в одном месте. Мы храним ваши товары в нашей европейской складской сети, обрабатываем заказы и управляем доставкой последней мили — продавайте без границ.', features: ['Складирование в Европе', 'Фулфилмент и комплектация', 'Упрощённое общение', 'Консолидированные платежи', 'Управление рисками', 'Выделенный аккаунт-менеджер'], benefit: 'Продавайте глобально, доставляйте локально' }
+            },
+            industries: { tag: 'Отрасли', title: 'Отраслевой опыт', showMore: 'Показать все', showLess: 'Скрыть', items: [
+                { name: 'Автомобили', desc: 'Электромобили, запчасти' }, { name: 'Травы и добавки', desc: 'Фитотерапия' }, { name: 'Косметика', desc: 'Уход за кожей, OEM' }, { name: 'Здравоохранение', desc: 'Медицинские изделия' },
+                { name: 'Зелёные технологии', desc: 'Солнечная энергия, батареи' }, { name: 'Фулфилмент и 3PL', desc: 'Складирование' }, { name: 'Сельское хозяйство', desc: 'Продукты, орехи' }, { name: 'Текстиль', desc: 'Хлопок, одежда' },
+                { name: 'Электроника', desc: 'Потребительская техника' }, { name: 'Предметы роскоши', desc: 'Ценные товары' }, { name: 'Мода', desc: 'Одежда, аксессуары' }, { name: 'Машиностроение', desc: 'Промышленное оборудование' }
+            ]},
+            travel: { tag: 'Услуги деловых поездок', title: 'Откройте Шёлковый путь', subtitle: 'Незабываемые путешествия по Синьцзяну и Центральной Азии', cta: 'Изучить туруслуги', page: {
+                heroTitle: 'Путешествия и впечатления', heroSubtitle: 'Приключения, культура или бизнес — мы создаём персонализированные поездки по древнему Шёлковому пути.',
+                business: { tag: 'Деловые поездки', title: 'Стратегические бизнес-поездки', desc: 'Наши деловые поездки помогут вам установить реальные связи с поставщиками, производителями и дистрибьюторами в Китае и Центральной Азии. Мы берём на себя все детали.',
+                    objectives: [
+                        { title: 'Посещение фабрик и поставщиков', desc: 'Осмотр производственных объектов, проверка качества на месте и прямые переговоры с производителями. Мы заранее отбираем и планируем визиты по вашей товарной категории.' },
+                        { title: 'Участие в выставках', desc: 'Доступ к крупным выставкам — Кантонская ярмарка, Урумчинская торговая экспо и центральноазиатские отраслевые мероприятия. Билеты, переводчик и последующие встречи.' },
+                        { title: 'Маркетинговые исследования', desc: 'Изучайте оптовые рынки, оценивайте местный спрос и выявляйте возможности с помощью оперативной рыночной аналитики.' },
+                        { title: 'Развитие партнёрств', desc: 'Встречи с потенциальными бизнес-партнёрами, государственными торговыми органами и логистическими провайдерами. Мы организуем формальные встречи.' }
+                    ],
+                    includes: ['Персональный бизнес-переводчик', 'Заранее организованное расписание встреч', 'Наземный транспорт и премиум-отели', 'Поддержка в реальном времени и местная SIM-карта', 'Отчёт о результатах после поездки', 'Помощь с настройкой платежей', 'Настройка VPN']
+                },
+                leisure: { tag: 'Отдых и культура', title: 'Незабываемые впечатления', desc: 'Откройте захватывающие пейзажи и богатое культурное наследие Шёлкового пути. От заснеженных гор до древних базаров.',
+                    objectives: [
+                        { title: 'Культурные туры по Шёлковому пути', desc: 'По следам Марко Поло через древние города — Кашгар, Самарканд, Бухара. Объекты ЮНЕСКО, вековые мечети и яркие базары.' },
+                        { title: 'Горные и природные приключения', desc: 'Треккинг в горах Тянь-Шань, кемпинг у озёр Сайрам и Каракуль, величественные пейзажи пустыни Такла-Макан.' },
+                        { title: 'Кулинарное и культурное погружение', desc: 'Попробуйте настоящую уйгурскую кухню, научитесь традиционной готовке, посетите местные праздники и ощутите кочевое гостеприимство в юртах.' },
+                        { title: 'Фототуры и экспедиции', desc: 'Снимайте потрясающие пейзажи, древнюю архитектуру и колоритную уличную жизнь. Наши гиды знают лучшие точки съёмки.' }
+                    ],
+                    includes: ['Профессиональные англоговорящие гиды', 'Отобранные бутик- и люкс-отели', 'Все внутренние перевозки и трансферы', 'Бронирование культурных мероприятий', 'Персонализированное планирование маршрута', 'Помощь с настройкой платежей', 'Настройка VPN']
+                },
+                combined: { tag: 'Бизнес и отдых', title: 'Ваше путешествие, ваш путь', desc: 'От базаров до фабрик.', features: ['Горные пейзажи', 'Посещение фабрик', 'Кулинарные впечатления', 'Деловые встречи', 'Культурные приключения', 'Выставки', 'Премиум-отели', 'Гиды и переводчики'], gallery: 'Изучить направления' },
+                events: { tag: 'Организация мероприятий', title: 'Празднуйте на Шёлковом пути', desc: 'Создайте незабываемые воспоминания в Центральной Азии.', types: [
+                    { name: 'Свадьбы', desc: 'Свадьбы за рубежом' }, { name: 'Предложения', desc: 'Предложения руки и сердца' }, { name: 'Частные праздники', desc: 'Дни рождения, юбилеи' },
+                    { name: 'Праздники', desc: 'Навруз, Ид' }, { name: 'Корпоративы', desc: 'Выезды, конференции' }, { name: 'Кулинария', desc: 'Гастротуры' }
+                ], gallery: 'Площадки для мероприятий' },
+                destinations: { title: 'Шёлковый путь ждёт', subtitle: 'Следуйте древними торговыми путями' }, cta: 'Спланировать поездку'
+            }},
+            digital: {
+                tag: 'Цифровые услуги', title: 'Цифровое присутствие и стратегия',
+                subtitle: 'Сайты, соцсети и цифровая стратегия для международного и китайского рынков',
+                international: { title: 'Международный веб и соцсети', desc: 'Мы создаём современные высокопроизводительные сайты и управляем стратегиями в соцсетях для международной аудитории. От SEO-оптимизированных e-commerce платформ до фирменного стиля.', features: ['Индивидуальная разработка сайтов', 'Стратегия и управление соцсетями', 'Фирменный стиль и создание контента', 'SEO и оптимизация производительности', 'Интеграция e-commerce', 'Аналитика и отчётность'] },
+                china: { title: 'Присутствие в китайском интернете', desc: 'Интернет в Китае работает по строгим правилам — обычные сайты рискуют быть заблокированы. Мы создаём сайты, полностью соответствующие китайским стандартам, на одобренной инфраструктуре.', features: ['Хостинг с лицензией ICP', 'Интеграция WeChat и Baidu', 'Контент на родном мандаринском', 'Совместимость с Великим файрволом', 'Китайские платёжные шлюзы', 'Локальный CDN для быстрой загрузки'] },
+                outbound: { title: 'Китайские бренды на мировой рынок', desc: 'Помогаем китайским компаниям выйти на международных клиентов с профессиональными сайтами и соцсетями для западной аудитории.', features: ['Многоязычная локализация', 'Стратегия Instagram, Facebook, TikTok', 'Кросс-культурное позиционирование', 'Google Ads и международный SEO', 'Интеграция с Amazon и маркетплейсами', 'Глобальные платёжные решения'] }
+            },
+            companySetup: {
+                tag: 'Регистрация компании и иммиграция', title: 'Откройте бизнес за рубежом',
+                subtitle: 'Полная поддержка при регистрации компании и получении ВНЖ в Центральной Азии и Европе',
+                desc: 'Хотите открыть филиал, зарегистрировать компанию или перевезти команду — мы обеспечиваем полную поддержку по регистрации бизнеса и иммиграционным процедурам.',
+                services: [
+                    { title: 'Регистрация компании', desc: 'Полный цикл регистрации: название, юридическая форма, ИНН и соответствие нормативам в Казахстане, Узбекистане, Кыргызстане и отдельных странах ЕС.' },
+                    { title: 'Визы и иммиграция', desc: 'Разрешения на работу, бизнес-визы, ВНЖ и воссоединение семьи. Мы сопровождаем вас с местными юридическими партнёрами.' },
+                    { title: 'Офис и инфраструктура', desc: 'Поиск и аренда офиса, открытие банковских счетов, найм персонала и создание бизнес-инфраструктуры.' },
+                    { title: 'Юридические и налоговые консультации', desc: 'Навигация по местным нормам, налоговым обязательствам и требованиям соответствия. Связь с проверенными юристами.' }
+                ],
+                regions: ['Казахстан', 'Узбекистан', 'Кыргызстан', 'Германия', 'Италия', 'Польша'],
+                cta: 'Начать'
+            },
+            careers: { tag: 'Карьера', title: 'Присоединяйтесь к нашей команде', subtitle: 'Станьте частью нашей растущей компании.', cta: 'Смотреть вакансии', page: { heroTitle: 'Работайте с нами', heroSubtitle: 'Помогайте строить мосты между рынками.', noPositions: { title: 'Нет открытых вакансий', desc: 'Мы всегда ищем талантливых людей.', cta: 'Отправить резюме:', email: 'careers@c-connect.it' }, benefits: { title: 'Почему работать с нами', items: ['Глобальная среда', 'Возможности роста', 'Коллаборативная культура', 'Фокус на инновациях'] } }},
+            joinTeam: { tag: 'Присоединяйтесь', title: 'Стройте карьеру', desc: 'Изучите возможности роста с C-Connect.', cta: 'Смотреть вакансии' },
+            otherServicesPage: { heroTitle: 'Дополнительные услуги', heroSubtitle: 'Помимо торговли и логистики — мы помогаем создать цифровое присутствие и зарегистрировать компанию за рубежом.', digitalBrief: 'Профессиональные сайты, стратегия в соцсетях и цифровой маркетинг для международного и китайского рынков.', companyBrief: 'Регистрация компании, визовая поддержка и полная настройка бизнеса в Центральной Азии и Европе.', exploreCta: 'Узнать больше' },
+            otherServicesPreview: { tag: 'Другие услуги', title: 'Помимо торговли и логистики', desc: 'От цифрового присутствия и маркетинга до регистрации компании и иммиграции — мы поддерживаем ваш бизнес на каждом этапе.', cta: 'Все услуги' },
+            contact: { tag: 'Начать', title: 'Построим ваш мост', subtitle: 'Расскажите о ваших потребностях.', form: { name: 'Имя', email: 'Email', company: 'Компания', service: 'Услуга', serviceOptions: ['Выберите...', 'Логистика', 'Торговля', 'Интегрированный', 'Путешествия', 'Мероприятия'], message: 'Сообщение', submit: 'Отправить', sending: 'Отправка...', success: 'Спасибо! Мы свяжемся с вами в течение 24 часов.', error: 'Ошибка. Попробуйте снова.' }, info: { email: 'info@c-connect.it', location: 'Синьцзян, Китай & Грузия', response: 'Ответ 24ч', languages: 'EN, DE, 中文, IT, RU', noWhatsApp: '(Нет WhatsApp)' }},
+            footer: { tagline: 'Соединяем Китай и Центральную Азию с миром', copyright: '© 2025-2026 C-Connect' }
+        };
+
+        function CConnect() {
+            const [lang, setLang] = useState('en');
+            const [currentPage, setCurrentPage] = useState('home');
+            const [activeTab, setActiveTab] = useState('logistics');
+            const [langOpen, setLangOpen] = useState(false);
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+            const [showAllIndustries, setShowAllIndustries] = useState(false);
+            const [showAllBenefits, setShowAllBenefits] = useState(false);
+            const [formStatus, setFormStatus] = useState('idle');
+            const t = translations[lang];
+            const travelGalleryRef = useRef(null);
+            const eventGalleryRef = useRef(null);
+            const navRef = useRef(null);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    if (navRef.current) {
+                        if (window.scrollY > 20) {
+                            navRef.current.classList.add('glass', 'shadow-lg', 'shadow-black/[0.06]');
+                            navRef.current.classList.remove('bg-transparent');
+                        } else {
+                            navRef.current.classList.remove('glass', 'shadow-lg', 'shadow-black/[0.06]');
+                            navRef.current.classList.add('bg-transparent');
+                        }
+                    }
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const scrollTo = (id) => {
+                if (currentPage !== 'home') { setCurrentPage('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 100); }
+                else document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+                setMobileMenuOpen(false);
+            };
+
+            const goToPage = (page) => { setCurrentPage(page); setMobileMenuOpen(false); window.scrollTo({ top: 0, behavior: 'instant' }); };
+
+            const scrollGallery = (ref, dir) => { if (ref.current) { const c = ref.current; const itemWidth = 320; const max = c.scrollWidth - c.clientWidth; const cur = c.scrollLeft; const next = cur + (dir * itemWidth); c.scrollTo({ left: Math.max(0, Math.min(next, max)), behavior: 'smooth' }); } };
+
+            const handleSubmit = async (e) => {
+                e.preventDefault(); setFormStatus('sending');
+                try {
+                    const r = await fetch('https://formspree.io/f/xjgvkrzb', { method: 'POST', body: new FormData(e.target), headers: { 'Accept': 'application/json' }});
+                    if (r.ok) { setFormStatus('success'); e.target.reset(); setTimeout(() => setFormStatus('idle'), 5000); }
+                    else { setFormStatus('error'); setTimeout(() => setFormStatus('idle'), 5000); }
+                } catch { setFormStatus('error'); setTimeout(() => setFormStatus('idle'), 5000); }
+            };
+
+            const ImageGallery = ({ images, galleryRef, title }) => (
+                <div className="py-6">
+                    <h3 className="text-lg font-semibold mb-4 text-center" style={{ color: 'var(--gray)' }}>{title}</h3>
+                    <div className="gallery-wrapper">
+                        <button className="gallery-nav prev" onClick={() => scrollGallery(galleryRef, -1)} style={{ color: 'var(--blue)' }}><NavIcons.chevronLeft /></button>
+                        <div className="gallery-container" ref={galleryRef}>
+                            {images.map((img, i) => <div key={i} className="gallery-item"><img src={img.src} alt={img.alt} loading="lazy" /></div>)}
+                        </div>
+                        <button className="gallery-nav next" onClick={() => scrollGallery(galleryRef, 1)} style={{ color: 'var(--blue)' }}><NavIcons.chevronRight /></button>
+                    </div>
+                </div>
+            );
+
+            /* ===== NAVIGATION ===== */
+            const Navigation = () => (
+                <nav ref={navRef} className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent">
+                    {/* Animated top accent bar */}
+                    <div className="h-[3px] w-full" style={{ background: 'linear-gradient(90deg, var(--blue), var(--orange), var(--green), var(--blue))', backgroundSize: '300% 100%', animation: 'heroGradient 6s linear infinite' }}></div>
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex items-center justify-between h-20">
+                            <div className="flex items-center gap-3.5 cursor-pointer group" onClick={() => goToPage('home')}>
+                                <div className="w-12 h-12 rounded-xl overflow-hidden shadow-lg ring-2 ring-white/50 group-hover:ring-blue-300 transition-all group-hover:scale-105"><img src="./logo.jpg" alt="C-Connect" className="w-full h-full object-cover" /></div>
+                                <div><div className="font-bold text-lg font-display" style={{ color: 'var(--blue)' }}>C-Connect</div><div className="text-xs font-medium tracking-wide" style={{ color: 'var(--orange)' }}>Global Business Solutions</div></div>
+                            </div>
+                            <div className="hidden lg:flex items-center gap-1">
+                                {[
+                                    { label: t.nav.home, action: () => goToPage('home'), icon: <NavIcons.home /> },
+                                    { label: t.nav.about, action: () => scrollTo('benefits'), icon: <NavIcons.globe /> },
+                                    { label: t.nav.services, action: () => scrollTo('services'), icon: <NavIcons.briefcase /> },
+                                    { label: t.nav.travel, action: () => goToPage('travel'), icon: <NavIcons.plane />, active: currentPage === 'travel' },
+                                    { label: t.nav.otherServices, action: () => goToPage('otherServices'), icon: <NavIcons.sparkle />, active: currentPage === 'otherServices' },
+                                    { label: t.nav.careers, action: () => goToPage('careers'), icon: <NavIcons.users />, active: currentPage === 'careers' },
+                                    { label: t.nav.contact, action: () => scrollTo('contact'), icon: <NavIcons.mail /> },
+                                ].map((item, i) => (
+                                    <button key={i} onClick={item.action} className={`text-sm font-medium px-3.5 py-2 rounded-lg flex items-center gap-1.5 transition-all hover:bg-blue-50/80 ${item.active ? 'text-blue-600 bg-blue-50' : ''}`} style={{ color: item.active ? 'var(--blue)' : 'var(--dark)' }}>
+                                        {item.icon}{item.label}
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <div className="relative">
+                                    <button onClick={() => setLangOpen(!langOpen)} className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium border bg-white/80 cursor-pointer hover:bg-white transition-all" style={{ borderColor: '#E2E8F0' }}><NavIcons.globe />{lang.toUpperCase()} ▼</button>
+                                    {langOpen && <div className="absolute top-full right-0 mt-2 bg-white rounded-xl shadow-2xl border overflow-hidden min-w-36 z-50" style={{ borderColor: '#E2E8F0' }}>
+                                        {[['en','English'],['de','Deutsch'],['zh','中文'],['it','Italiano'],['ru','Русский']].map(([code,name]) => (
+                                            <button key={code} onClick={() => { setLang(code); setLangOpen(false); }} className={`w-full px-4 py-3 text-left text-sm font-medium cursor-pointer transition-all ${lang === code ? 'text-white' : 'bg-white text-gray-800 hover:bg-gray-50'}`} style={lang === code ? { background: 'var(--blue)' } : {}}>{name}</button>
+                                        ))}
+                                    </div>}
+                                </div>
+                                <button onClick={() => scrollTo('contact')} className="hidden sm:flex px-5 py-2.5 rounded-xl text-sm font-semibold text-white shadow-lg btn-primary items-center gap-2">{t.nav.cta} <NavIcons.arrowRight /></button>
+                                <button className="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                                    <div className="w-6 h-5 flex flex-col justify-between"><span className={`w-full h-0.5 bg-gray-600 transition-all duration-300 ${mobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span><span className={`w-full h-0.5 bg-gray-600 transition-all duration-300 ${mobileMenuOpen ? 'opacity-0' : ''}`}></span><span className={`w-full h-0.5 bg-gray-600 transition-all duration-300 ${mobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {mobileMenuOpen && <div className="lg:hidden glass border-t px-4 py-3 space-y-1" style={{ borderColor: '#E2E8F0' }}>
+                        {[{ label: t.nav.home, action: () => goToPage('home') },{ label: t.nav.about, action: () => scrollTo('benefits') },{ label: t.nav.services, action: () => scrollTo('services') },{ label: t.nav.travel, action: () => goToPage('travel') },{ label: t.nav.otherServices, action: () => goToPage('otherServices') },{ label: t.nav.careers, action: () => goToPage('careers') },{ label: t.nav.contact, action: () => scrollTo('contact') }].map((item, i) => <button key={i} onClick={item.action} className="w-full text-left px-4 py-3 rounded-xl text-sm font-medium hover:bg-blue-50 transition-colors">{item.label}</button>)}
+                    </div>}
+                </nav>
+            );
+
+            /* ===== FOOTER ===== */
+            const Footer = () => (
+                <footer className="relative overflow-hidden stripe-accent" style={{ background: 'linear-gradient(135deg, #0F172A, #1E293B)' }}>
+                    <div className="absolute inset-0 dot-pattern opacity-20"></div>
+                    <div className="relative py-14">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                            <div className="flex items-center gap-4">
+                                <div className="w-14 h-14 rounded-xl overflow-hidden shadow-lg ring-2 ring-white/10"><img src="./logo.jpg" alt="C-Connect" className="w-full h-full object-cover" /></div>
+                                <div><div className="font-bold text-lg text-white font-display">C-Connect</div><div className="text-sm text-white/50">{t.footer.tagline}</div></div>
+                            </div>
+                            <div className="text-sm text-white/40 font-medium">{t.footer.copyright}</div>
+                        </div>
+                    </div>
+                </footer>
+            );
+
+            const SilkRoadMap = () => (
+                <div className="flex flex-col items-center">
+                    <div className="text-center mb-8">
+                        <h3 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.travel.page.destinations.title}</h3>
+                        <p className="text-lg max-w-2xl" style={{ color: 'var(--gray)' }}>{t.travel.page.destinations.subtitle}</p>
+                    </div>
+                    <div className="w-full rounded-2xl overflow-hidden shadow-xl mb-8 ring-1 ring-black/5">
+                        <img src="./silk-road-map.png" alt="Silk Road Map" className="w-full h-auto" />
+                    </div>
+                    <button onClick={() => scrollTo('contact')} className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg btn-primary inline-flex items-center gap-2">
+                        {t.travel.page.cta} <NavIcons.arrowRight />
+                    </button>
+                </div>
+            );
+
+            /* ===== TRAVEL PAGE ===== */
+            const TravelPage = () => (
+                <div>
+                    <Navigation />
+                    <section className="pt-32 pb-20 relative overflow-hidden">
+                        <div className="absolute top-10 right-10 w-72 h-72 rounded-full opacity-20 float-1" style={{ background: 'var(--orange)', filter: 'blur(80px)' }}></div>
+                        <div className="absolute bottom-10 left-10 w-56 h-56 rounded-full opacity-15 float-2" style={{ background: 'var(--blue)', filter: 'blur(60px)' }}></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+                            <div className="tag-badge mb-6 inline-flex" style={{ background: 'rgba(255,107,53,0.1)', color: 'var(--orange)' }}><NavIcons.plane />{t.travel.tag}</div>
+                            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold font-display mb-6 animate-in" style={{ color: 'var(--dark)' }}>{t.travel.page.heroTitle}</h1>
+                            <p className="text-xl max-w-3xl mx-auto animate-in delay-2" style={{ color: 'var(--gray)' }}>{t.travel.page.heroSubtitle}</p>
+                        </div>
+                        
+                    </section>
+
+                    {/* ===== BUSINESS TRIPS ===== */}
+                    <section className="py-24" style={{ background: 'rgba(255,255,255,0.65)' }}>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center mb-14">
+                                <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}><NavIcons.briefcase />{t.travel.page.business.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.travel.page.business.title}</h2>
+                                <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--gray)' }}>{t.travel.page.business.desc}</p>
+                            </div>
+                            <div className="grid md:grid-cols-2 gap-8 mb-12">
+                                {t.travel.page.business.objectives.map((obj, i) => (
+                                    <div key={i} className="p-7 rounded-2xl border bg-white card-hover" style={{ borderColor: '#E2E8F0' }}>
+                                        <div className="w-10 h-10 rounded-lg mb-4 flex items-center justify-center text-white font-bold text-sm" style={{ background: 'linear-gradient(135deg, var(--blue), var(--blue-dark))' }}>{String(i+1).padStart(2,'0')}</div>
+                                        <h3 className="text-xl font-bold mb-3 font-display" style={{ color: 'var(--dark)' }}>{obj.title}</h3>
+                                        <p className="leading-relaxed" style={{ color: 'var(--gray)' }}>{obj.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="p-8 rounded-2xl border mb-12" style={{ background: 'rgba(0,102,204,0.03)', borderColor: 'rgba(0,102,204,0.12)' }}>
+                                <h4 className="font-bold mb-4 font-display" style={{ color: 'var(--dark)' }}>What's included:</h4>
+                                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                    {t.travel.page.business.includes.map((item, i) => (
+                                        <div key={i} className="flex items-center gap-2 text-sm" style={{ color: 'var(--dark)' }}>
+                                            <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(0,102,204,0.1)', color: 'var(--blue)' }}><NavIcons.check /></div>
+                                            {item}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            <ImageGallery images={travelImages} galleryRef={travelGalleryRef} title={t.travel.page.combined.gallery} />
+                            <div className="text-center mt-8">
+                                <button onClick={() => scrollTo('contact')} className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg btn-primary inline-flex items-center gap-2">{t.travel.page.cta} <NavIcons.arrowRight /></button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* ===== LEISURE TRIPS ===== */}
+                    <section className="py-24 relative" style={{ background: 'rgba(248,250,252,0.55)' }}>
+                        <div className="absolute inset-0 dot-pattern opacity-30"></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                            <div className="text-center mb-14">
+                                <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(255,107,53,0.1)', color: 'var(--orange)' }}><NavIcons.sparkle />{t.travel.page.leisure.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.travel.page.leisure.title}</h2>
+                                <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--gray)' }}>{t.travel.page.leisure.desc}</p>
+                            </div>
+                            <div className="grid md:grid-cols-2 gap-8 mb-12">
+                                {t.travel.page.leisure.objectives.map((obj, i) => (
+                                    <div key={i} className="p-7 rounded-2xl border bg-white card-hover" style={{ borderColor: '#E2E8F0' }}>
+                                        <div className="w-10 h-10 rounded-lg mb-4 flex items-center justify-center" style={{ background: 'rgba(255,107,53,0.1)' }}>
+                                            <NavIcons.sparkle />
+                                        </div>
+                                        <h3 className="text-xl font-bold mb-3 font-display" style={{ color: 'var(--dark)' }}>{obj.title}</h3>
+                                        <p className="leading-relaxed" style={{ color: 'var(--gray)' }}>{obj.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="p-8 rounded-2xl border mb-12" style={{ background: 'rgba(255,107,53,0.03)', borderColor: 'rgba(255,107,53,0.12)' }}>
+                                <h4 className="font-bold mb-4 font-display" style={{ color: 'var(--dark)' }}>What's included:</h4>
+                                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                    {t.travel.page.leisure.includes.map((item, i) => (
+                                        <div key={i} className="flex items-center gap-2 text-sm" style={{ color: 'var(--dark)' }}>
+                                            <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(255,107,53,0.1)', color: 'var(--orange)' }}><NavIcons.check /></div>
+                                            {item}
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            <ImageGallery images={eventImages} galleryRef={eventGalleryRef} title={t.travel.page.events.gallery} />
+
+                            {/* Events subsection within Leisure */}
+                            <div className="mt-16 pt-14" style={{ borderTop: '1px solid rgba(255,107,53,0.15)' }}>
+                                <div className="text-center mb-10">
+                                    <h3 className="text-2xl sm:text-3xl font-bold font-display mb-3" style={{ color: 'var(--dark)' }}>{t.travel.page.events.title}</h3>
+                                    <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--gray)' }}>{t.travel.page.events.desc}</p>
+                                </div>
+                                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                                    {t.travel.page.events.types.map((type, i) => <div key={i} className="p-5 rounded-2xl bg-white shadow-sm hover:shadow-xl transition-all card-hover border border-gray-100"><h4 className="text-lg font-bold mb-1.5" style={{ color: 'var(--dark)' }}>{type.name}</h4><p className="text-sm" style={{ color: 'var(--gray)' }}>{type.desc}</p></div>)}
+                                </div>
+                            </div>
+
+                            <div className="text-center mt-10">
+                                <button onClick={() => scrollTo('contact')} className="px-8 py-4 rounded-xl font-semibold btn-outline inline-flex items-center gap-2">{t.travel.page.cta} <NavIcons.arrowRight /></button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section className="py-24" style={{ background: 'rgba(255,255,255,0.65)' }}><div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"><SilkRoadMap /></div></section>
+                    <Footer />
+                </div>
+            );
+
+            /* ===== OTHER SERVICES PAGE ===== */
+            const OtherServicesPage = () => (
+                <div>
+                    <Navigation />
+                    <section className="pt-32 pb-16 relative overflow-hidden">
+                        <div className="absolute top-10 right-10 w-72 h-72 rounded-full opacity-20 float-1" style={{ background: 'var(--blue)', filter: 'blur(80px)' }}></div>
+                        <div className="absolute bottom-10 left-10 w-56 h-56 rounded-full opacity-15 float-2" style={{ background: 'var(--green)', filter: 'blur(60px)' }}></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                            <div className="text-center mb-10">
+                                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display mb-4 animate-in" style={{ color: 'var(--dark)' }}>{t.otherServicesPage.heroTitle}</h1>
+                                <p className="text-lg max-w-3xl mx-auto animate-in delay-2" style={{ color: 'var(--gray)' }}>{t.otherServicesPage.heroSubtitle}</p>
+                            </div>
+                            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                                <div className="p-6 rounded-2xl border bg-white card-hover cursor-pointer" style={{ borderColor: 'rgba(0,102,204,0.18)' }} onClick={() => { const el = document.getElementById('os-digital'); if(el) el.scrollIntoView({ behavior: 'smooth' }); }}>
+                                    <div className="flex items-center gap-4 mb-3">
+                                        <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(0,102,204,0.1)' }}><NavIcons.globe /></div>
+                                        <h3 className="text-lg font-bold font-display" style={{ color: 'var(--dark)' }}>{t.digital.title}</h3>
+                                    </div>
+                                    <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--gray)' }}>{t.otherServicesPage.digitalBrief}</p>
+                                    <span className="text-sm font-semibold inline-flex items-center gap-1" style={{ color: 'var(--blue)' }}>{t.otherServicesPage.exploreCta} <NavIcons.arrowRight /></span>
+                                </div>
+                                <div className="p-6 rounded-2xl border bg-white card-hover cursor-pointer" style={{ borderColor: 'rgba(0,184,148,0.18)' }} onClick={() => { const el = document.getElementById('os-company'); if(el) el.scrollIntoView({ behavior: 'smooth' }); }}>
+                                    <div className="flex items-center gap-4 mb-3">
+                                        <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(0,184,148,0.1)' }}><NavIcons.briefcase /></div>
+                                        <h3 className="text-lg font-bold font-display" style={{ color: 'var(--dark)' }}>{t.companySetup.title}</h3>
+                                    </div>
+                                    <p className="text-sm leading-relaxed mb-4" style={{ color: 'var(--gray)' }}>{t.otherServicesPage.companyBrief}</p>
+                                    <span className="text-sm font-semibold inline-flex items-center gap-1" style={{ color: 'var(--green)' }}>{t.otherServicesPage.exploreCta} <NavIcons.arrowRight /></span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Digital Services Detail */}
+                    <section id="os-digital" className="py-24" style={{ background: 'rgba(255,255,255,0.65)' }}>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center mb-14">
+                                <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}><NavIcons.globe />{t.digital.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.digital.title}</h2>
+                                <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--gray)' }}>{t.digital.subtitle}</p>
+                            </div>
+                            <div className="grid lg:grid-cols-3 gap-8">
+                                {[t.digital.international, t.digital.china, t.digital.outbound].map((service, i) => (
+                                    <div key={i} className="p-8 rounded-2xl border card-hover" style={{ background: i === 1 ? 'linear-gradient(135deg, rgba(0,102,204,0.06), rgba(255,107,53,0.04))' : 'white', borderColor: i === 1 ? 'rgba(0,102,204,0.18)' : '#E2E8F0' }}>
+                                        <div className="w-12 h-12 rounded-xl mb-5 flex items-center justify-center" style={{ background: i === 0 ? 'rgba(0,102,204,0.1)' : i === 1 ? 'rgba(239,68,68,0.1)' : 'rgba(0,184,148,0.1)' }}>
+                                            {i === 0 ? <NavIcons.globe /> : i === 1 ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EF4444" strokeWidth="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> : <NavIcons.arrowRight />}
+                                        </div>
+                                        <h3 className="text-xl font-bold mb-3 font-display" style={{ color: 'var(--dark)' }}>{service.title}</h3>
+                                        <p className="text-sm leading-relaxed mb-5" style={{ color: 'var(--gray)' }}>{service.desc}</p>
+                                        <div className="space-y-2">
+                                            {service.features.map((f, j) => (
+                                                <div key={j} className="flex items-center gap-2 text-sm" style={{ color: 'var(--dark)' }}>
+                                                    <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: 'var(--blue)' }}></div>
+                                                    {f}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="text-center mt-10">
+                                <button onClick={() => scrollTo('contact')} className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg btn-primary inline-flex items-center gap-2">{t.contact.tag} <NavIcons.arrowRight /></button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Company Setup Detail */}
+                    <section id="os-company" className="py-24 relative" style={{ background: 'rgba(248,250,252,0.55)' }}>
+                        <div className="absolute inset-0 cross-pattern opacity-30"></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                            <div className="text-center mb-14">
+                                <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(0,184,148,0.1)', color: 'var(--green)' }}><NavIcons.briefcase />{t.companySetup.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.companySetup.title}</h2>
+                                <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--gray)' }}>{t.companySetup.subtitle}</p>
+                            </div>
+                            <p className="text-lg text-center max-w-4xl mx-auto mb-12 leading-relaxed" style={{ color: 'var(--gray)' }}>{t.companySetup.desc}</p>
+                            <div className="grid md:grid-cols-2 gap-8 mb-12">
+                                {t.companySetup.services.map((svc, i) => (
+                                    <div key={i} className="p-7 rounded-2xl border bg-white card-hover" style={{ borderColor: '#E2E8F0' }}>
+                                        <div className="w-10 h-10 rounded-lg mb-4 flex items-center justify-center text-white font-bold" style={{ background: 'linear-gradient(135deg, var(--blue), var(--blue-dark))' }}>{i + 1}</div>
+                                        <h3 className="text-xl font-bold mb-3 font-display" style={{ color: 'var(--dark)' }}>{svc.title}</h3>
+                                        <p className="leading-relaxed" style={{ color: 'var(--gray)' }}>{svc.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="text-center">
+                                <button onClick={() => scrollTo('contact')} className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg btn-primary inline-flex items-center gap-2">{t.companySetup.cta} <NavIcons.arrowRight /></button>
+                            </div>
+                        </div>
+                    </section>
+                    <Footer />
+                </div>
+            );
+
+            /* ===== CAREERS PAGE ===== */
+            const CareersPage = () => {
+                const careerBenefits = [
+                    { title: 'Global Environment', desc: 'Work with teams across China, Central Asia, and Europe' },
+                    { title: 'Growth Opportunities', desc: 'Clear career paths and continuous learning programs' },
+                    { title: 'Remote Work', desc: 'Flexible remote work possibilities available' },
+                    { title: 'Innovation Focus', desc: 'Shape the future of international trade' }
+                ];
+                return (
+                <div>
+                    <Navigation />
+                    <section className="pt-24 pb-12"><div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="rounded-3xl overflow-hidden shadow-2xl ring-1 ring-black/5 animate-in"><img src="./x2.jpg" alt="Join Our Team" className="w-full h-auto" /></div>
+                    </div></section>
+                    <section className="py-20" style={{ background: 'rgba(255,255,255,0.65)' }}><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="grid lg:grid-cols-2 gap-14 items-center">
+                            <div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display mb-6" style={{ color: 'var(--dark)' }}>Why Work With Us</h2>
+                                <p className="text-lg mb-8" style={{ color: 'var(--gray)' }}>Join a company that values growth, innovation, and work-life balance</p>
+                                <div className="grid sm:grid-cols-2 gap-4">
+                                    {careerBenefits.map((benefit, i) => (
+                                        <div key={i} className="p-5 rounded-xl border hover:shadow-lg transition-all hover:border-blue-200 group" style={{ borderColor: '#E2E8F0' }}>
+                                            <div className="w-10 h-10 mb-3 rounded-full flex items-center justify-center transition-all group-hover:scale-110" style={{ background: 'rgba(0,102,204,0.08)' }}>
+                                                <span className="text-lg font-bold" style={{ color: 'var(--blue)' }}>{i + 1}</span>
+                                            </div>
+                                            <h3 className="text-base font-bold mb-1" style={{ color: 'var(--dark)' }}>{benefit.title}</h3>
+                                            <p className="text-sm" style={{ color: 'var(--gray)' }}>{benefit.desc}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                            <div className="rounded-2xl overflow-hidden shadow-xl ring-1 ring-black/5"><img src="./x3.png" alt="C-Connect" className="w-full h-auto" /></div>
+                        </div>
+                    </div></section>
+                    <section className="py-8" style={{ background: 'rgba(248,250,252,0.55)' }}><div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="grid md:grid-cols-2 gap-6">
+                            <div className="rounded-2xl overflow-hidden shadow-lg h-64 ring-1 ring-black/5"><img src="./x1.jpg" alt="C-Connect" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" /></div>
+                            <div className="rounded-2xl overflow-hidden shadow-lg h-64 ring-1 ring-black/5"><img src="./x4.png" alt="C-Connect" className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" /></div>
+                        </div>
+                    </div></section>
+                    <section className="py-20" style={{ background: 'rgba(248,250,252,0.55)' }}><div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="text-center mb-12">
+                            <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}><NavIcons.briefcase />Open Positions</div>
+                            <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>Current Opportunities</h2>
+                        </div>
+                        <div className="p-10 rounded-2xl bg-white shadow-sm text-center border-2 border-dashed" style={{ borderColor: '#E2E8F0' }}>
+                            <div className="w-16 h-16 mx-auto mb-6 rounded-full flex items-center justify-center" style={{ background: 'rgba(0,102,204,0.06)' }}><NavIcons.briefcase /></div>
+                            <h3 className="text-xl font-bold mb-3" style={{ color: 'var(--dark)' }}>No Open Positions</h3>
+                            <p className="text-lg mb-6" style={{ color: 'var(--gray)' }}>There are currently no open positions, but we're always looking for talented individuals.</p>
+                            <p className="text-sm" style={{ color: 'var(--gray)' }}>Send your CV and we'll keep it on file for future opportunities.</p>
+                        </div>
+                    </div></section>
+                    <section className="py-20 relative overflow-hidden" style={{ background: 'linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%)' }}>
+                        <div className="absolute inset-0 shimmer"></div>
+                        <div className="absolute inset-0 dot-pattern opacity-10"></div>
+                        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
+                            <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4 text-white">Interested in Joining?</h2>
+                            <p className="text-lg mb-8 text-white/80">Send us your CV and cover letter. We review all applications.</p>
+                            <div className="p-8 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20">
+                                <p className="text-white/90 mb-4">Send your application to:</p>
+                                <a href="mailto:info@c-connect.it" className="text-2xl font-bold text-white hover:underline">info@c-connect.it</a>
+                            </div>
+                        </div>
+                    </section>
+                    <Footer />
+                </div>
+            )};
+
+            /* ===== HOME PAGE ===== */
+            const HomePage = () => {
+                const orderedBenefits = [...t.benefits.items].sort((a, b) => (a.highlight && !b.highlight) ? -1 : (!a.highlight && b.highlight) ? 1 : 0);
+                const visibleIndustries = showAllIndustries ? t.industries.items : t.industries.items.slice(0, 8);
+                return (
+                <div>
+                    <Navigation />
+
+                    {/* ===== HERO ===== */}
+                    <section id="home" className="min-h-screen flex items-center pt-20 relative overflow-hidden">
+                        {/* Decorative floating shapes */}
+                        <div className="absolute top-16 right-[8%] w-[550px] h-[550px] rounded-full opacity-[0.15] float-1" style={{ background: 'radial-gradient(circle, var(--blue) 0%, transparent 70%)' }}></div>
+                        <div className="absolute bottom-16 left-[5%] w-[450px] h-[450px] rounded-full opacity-[0.15] float-2" style={{ background: 'radial-gradient(circle, var(--orange) 0%, transparent 70%)' }}></div>
+                        <div className="absolute top-[60%] right-[25%] w-[200px] h-[200px] rounded-full opacity-[0.1] float-3" style={{ background: 'radial-gradient(circle, var(--green) 0%, transparent 70%)' }}></div>
+                        {/* Geometric decorations */}
+                        <div className="geo-circle w-48 h-48 top-[15%] right-[15%] float-2 opacity-40"></div>
+                        <div className="geo-ring w-32 h-32 bottom-[25%] left-[20%] float-1 opacity-30"></div>
+                        {/* Cross-hatch pattern */}
+                        <div className="absolute inset-0 cross-pattern opacity-50"></div>
+
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+                            <div className="max-w-3xl">
+                                <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium mb-8 bg-white/80 backdrop-blur-sm shadow-lg shadow-blue-500/[0.08] ring-1 ring-black/[0.05] animate-in" style={{ color: 'var(--blue)' }}>
+                                    <span className="w-2.5 h-2.5 rounded-full pulse-dot" style={{ background: 'var(--green)' }}></span>{t.hero.badge}
+                                </div>
+                                <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold font-display leading-[1.1] mb-6 animate-in delay-1">
+                                    <span style={{ color: 'var(--dark)' }}>{t.hero.title}</span><br />
+                                    <span className="gradient-text">{t.hero.highlight}</span>
+                                </h1>
+                                <p className="text-lg sm:text-xl mb-10 leading-relaxed animate-in delay-2" style={{ color: 'var(--gray)' }}>{t.hero.subtitle}</p>
+                                <div className="flex flex-wrap gap-4 mb-16 animate-in delay-3">
+                                    <button onClick={() => scrollTo('contact')} className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg btn-primary flex items-center gap-2">{t.hero.cta1} <NavIcons.arrowRight /></button>
+                                    <button onClick={() => scrollTo('benefits')} className="px-8 py-4 rounded-xl font-semibold btn-outline">{t.hero.cta2}</button>
+                                </div>
+                                <div className="grid grid-cols-3 gap-8 animate-in delay-4">
+                                    {t.hero.stats.map((s, i) => (
+                                        <div key={i} className="text-center sm:text-left">
+                                            <div className="text-3xl sm:text-4xl font-extrabold font-display mb-1 stat-glow" style={{ color: 'var(--blue)' }}>{s.value}</div>
+                                            <div className="text-sm font-medium" style={{ color: 'var(--gray)' }}>{s.label}</div>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                {/* Report Callout */}
+                                <div className="mt-12 p-6 rounded-2xl border bg-white/70 backdrop-blur-sm animate-in delay-5 hover:bg-white/90 transition-all hover:shadow-lg" style={{ borderColor: 'rgba(0,102,204,0.15)' }}>
+                                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                                        <div>
+                                            <div className="flex items-center gap-3 mb-2">
+                                                <span className="font-bold text-lg" style={{ color: 'var(--dark)' }}>{t.report.promo.title}</span>
+                                                <span className="relative px-2.5 py-0.5 rounded-full text-sm font-bold" style={{ color: '#EF4444', opacity: 0.7 }}>{t.report.oldPrice}<span className="absolute left-1 right-1" style={{ top: '50%', height: '2px', background: '#EF4444', transform: 'rotate(-8deg)' }}></span></span>
+                                                <span className="px-3 py-1 rounded-full text-sm font-bold text-white shadow-md" style={{ background: 'var(--orange)' }}>{t.report.promo.price}</span>
+                                            </div>
+                                            <p className="text-sm font-semibold mb-1" style={{ color: 'var(--orange)' }}>{t.report.promo.subtitle}</p>
+                                            <p className="text-sm" style={{ color: 'var(--gray)' }}>{t.report.promo.desc}</p>
+                                        </div>
+                                        <button onClick={() => scrollTo('report')} className="px-6 py-3 rounded-xl font-semibold text-white shadow-lg btn-primary whitespace-nowrap flex items-center gap-2">{t.report.promo.cta} <NavIcons.arrowRight /></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </section>
+
+                    {/* ===== BENEFITS ===== */}
+                    <section id="benefits" className="py-28 relative overflow-hidden" style={{ background: 'rgba(255,255,255,0.65)', backdropFilter: 'blur(2px)' }}>
+                        <div className="absolute inset-0 dot-pattern"></div>
+                        <div className="accent-orb w-80 h-80 -top-20 -right-20 float-2" style={{ background: 'var(--blue)' }}></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                            <div className="text-center mb-16">
+                                <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(255,107,53,0.1)', color: 'var(--orange)' }}>{t.benefits.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.benefits.title}</h2>
+                                <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--gray)' }}>{t.benefits.subtitle}</p>
+                            </div>
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {orderedBenefits.map((item, i) => {
+                                    const originalIndex = t.benefits.items.findIndex(b => b.title === item.title);
+                                    const hiddenOnMobile = i >= 2 && !showAllBenefits;
+                                    return (
+                                    <div key={i} className={`p-7 rounded-2xl border bg-white card-hover ${item.highlight ? 'highlight-card' : ''} ${hiddenOnMobile ? 'hidden md:block' : ''}`} style={{ borderColor: item.highlight ? 'rgba(0,102,204,0.18)' : '#E2E8F0' }}>
+                                        <Icon type="benefits" index={originalIndex} />
+                                        <h3 className="text-xl font-bold mb-3 mt-5 font-display" style={{ color: 'var(--dark)' }}>{item.title}</h3>
+                                        <p className="leading-relaxed" style={{ color: 'var(--gray)' }}>{item.desc}</p>
+                                    </div>
+                                )})}
+                            </div>
+                            {!showAllBenefits && <div className="text-center mt-8 md:hidden"><button onClick={() => setShowAllBenefits(true)} className="px-6 py-3 rounded-xl font-medium btn-outline text-sm">{t.industries.showMore}</button></div>}
+                        </div>
+                    </section>
+
+                    {/* ===== GLOW DIVIDER ===== */}
+                    <div className="glow-line"></div>
+
+                    {/* ===== ROUTES ===== */}
+                    <section className="py-28 relative overflow-hidden" style={{ background: 'rgba(248,250,252,0.55)' }}>
+                        
+                        <div className="absolute inset-0 dot-pattern opacity-40"></div>
+                        <div className="accent-orb w-72 h-72 top-10 -right-20 float-3" style={{ background: 'var(--blue)' }}></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                            <div className="text-center mb-16">
+                                <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}>{t.routes.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.routes.title}</h2>
+                                <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--gray)' }}>{t.routes.subtitle}</p>
+                            </div>
+                            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                                {t.routes.cards.map((r, i) => (
+                                    <div key={i} className={`p-6 rounded-2xl card-hover relative ${r.featured ? 'route-featured' : 'shadow-sm ring-1 ring-black/[0.04]'}`} style={{ background: r.featured ? 'linear-gradient(135deg, var(--blue), var(--blue-dark))' : 'white', color: r.featured ? 'white' : 'var(--dark)' }}>
+                                        {r.featured && <div className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 text-white" style={{ background: 'var(--orange)' }}>★ Popular</div>}
+                                        <div className="text-sm font-bold uppercase tracking-wider mb-2" style={{ color: r.featured ? '#FF8F66' : 'var(--orange)' }}>{r.region}</div>
+                                        <h3 className="text-lg font-bold mb-2">{r.countries}</h3>
+                                        <div className="text-2xl font-bold font-display mb-3">{r.time}</div>
+                                        <p className="text-sm opacity-80">{r.benefit}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* ===== GLOW DIVIDER ===== */}
+                    <div className="glow-line"></div>
+
+                    {/* ===== SERVICES ===== */}
+                    <section id="services" className="py-28 relative overflow-hidden" style={{ background: 'rgba(255,255,255,0.65)', backdropFilter: 'blur(2px)' }}>
+                        <div className="absolute inset-0 cross-pattern opacity-30"></div>
+                        <div className="accent-orb w-60 h-60 -bottom-10 -right-10 float-2" style={{ background: 'var(--green)' }}></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                            <div className="text-center mb-16">
+                                <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(255,107,53,0.1)', color: 'var(--orange)' }}>{t.services.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.services.title}</h2>
+                                <p className="text-lg max-w-2xl mx-auto" style={{ color: 'var(--gray)' }}>{t.services.subtitle}</p>
+                            </div>
+                            <div className="flex justify-center gap-4 mb-14 flex-wrap">
+                                {t.services.tabs.map((tab) => (
+                                    <button key={tab.id} onClick={() => setActiveTab(tab.id)} className="flex items-center gap-3 px-6 py-4 rounded-2xl font-medium transition-all" style={{
+                                        background: activeTab === tab.id ? 'var(--blue)' : 'white',
+                                        color: activeTab === tab.id ? 'white' : 'var(--dark)',
+                                        boxShadow: activeTab === tab.id ? '0 12px 35px rgba(0,102,204,0.35)' : '0 2px 12px rgba(0,0,0,0.06)',
+                                        transform: activeTab === tab.id ? 'translateY(-3px)' : 'none'
+                                    }}>
+                                        <div className="w-12 h-12 rounded-xl overflow-hidden flex items-center justify-center p-1" style={{ background: activeTab === tab.id ? 'rgba(255,255,255,0.2)' : '#F0F7FF' }}>
+                                            <img src={icons.services[tab.idx]} alt="" className="w-full h-full object-contain" />
+                                        </div>
+                                        <span className="font-semibold">{tab.label}</span>
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="max-w-4xl mx-auto">
+                                {['logistics', 'trade', 'integrated'].map((tabId, tabIdx) => {
+                                    const c = t.services[tabId]; if (activeTab !== tabId) return null;
+                                    return (
+                                        <div key={tabId} className="grid md:grid-cols-2 gap-10 items-center scale-in">
+                                            <div>
+                                                <h3 className="text-2xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{c.title}</h3>
+                                                <p className="mb-6" style={{ color: 'var(--gray)' }}>{c.desc}</p>
+                                                <ul className="space-y-3">{c.features.map((f, i) => <li key={i} className="flex items-start gap-3"><span className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-white mt-0.5 shadow-sm" style={{ background: 'var(--green)' }}><NavIcons.check /></span><span className="font-medium" style={{ color: 'var(--dark)' }}>{f}</span></li>)}</ul>
+                                            </div>
+                                            <div className="p-8 rounded-2xl flex flex-col items-center ring-1 ring-black/[0.05]" style={{ background: 'linear-gradient(135deg, #F0F7FF, #FEF3E8)' }}>
+                                                <Icon type="services" index={tabIdx} size="lg" />
+                                                <div className="text-center mt-6"><div className="text-lg font-semibold mb-2" style={{ color: 'var(--blue)' }}>Key Benefit</div><p className="text-lg font-medium" style={{ color: 'var(--dark)' }}>{c.benefit}</p></div>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* ===== INDUSTRIES ===== */}
+                    <section className="py-28 relative overflow-hidden" style={{ background: 'rgba(248,250,252,0.55)' }}>
+                        <div className="absolute inset-0 dot-pattern opacity-30"></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                            <div className="text-center mb-14">
+                                <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}>{t.industries.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display" style={{ color: 'var(--dark)' }}>{t.industries.title}</h2>
+                            </div>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                {visibleIndustries.map((item, i) => (
+                                    <div key={i} className={`p-4 rounded-xl bg-white shadow-sm hover:shadow-lg transition-all border border-gray-100 hover:border-blue-200 group ${i >= 3 && !showAllIndustries ? 'hidden sm:block' : ''}`}>
+                                        <div className="flex items-center gap-4">
+                                            <Icon type="industries" index={i} size="sm" />
+                                            <div>
+                                                <div className="font-semibold text-sm group-hover:text-blue-600 transition-colors" style={{ color: 'var(--dark)' }}>{item.name}</div>
+                                                <div className="text-xs mt-0.5" style={{ color: 'var(--gray)' }}>{item.desc}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div className="text-center mt-8"><button onClick={() => setShowAllIndustries(!showAllIndustries)} className="px-6 py-3 rounded-xl font-medium btn-outline text-sm">{showAllIndustries ? t.industries.showLess : t.industries.showMore}</button></div>
+                        </div>
+                    </section>
+
+                    {/* ===== OTHER SERVICES PREVIEW ===== */}
+                    <div className="glow-line"></div>
+                    <section className="py-20 relative overflow-hidden" style={{ background: 'rgba(255,255,255,0.65)', backdropFilter: 'blur(2px)' }}>
+                        <div className="accent-orb w-48 h-48 -top-12 -right-12 float-2" style={{ background: 'var(--blue)' }}></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                            <div className="text-center mb-12">
+                                <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}><NavIcons.sparkle />{t.otherServicesPreview.tag}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.otherServicesPreview.title}</h2>
+                                <p className="text-lg max-w-3xl mx-auto" style={{ color: 'var(--gray)' }}>{t.otherServicesPreview.desc}</p>
+                            </div>
+                            <div className="grid md:grid-cols-2 gap-6 mb-10">
+                                <div className="p-6 rounded-2xl border bg-white card-hover" style={{ borderColor: '#E2E8F0' }}>
+                                    <div className="w-10 h-10 rounded-xl mb-4 flex items-center justify-center" style={{ background: 'rgba(0,102,204,0.1)' }}><NavIcons.globe /></div>
+                                    <h3 className="text-lg font-bold mb-2 font-display" style={{ color: 'var(--dark)' }}>{t.digital.title}</h3>
+                                    <p className="text-sm leading-relaxed" style={{ color: 'var(--gray)' }}>{t.otherServicesPage.digitalBrief}</p>
+                                </div>
+                                <div className="p-6 rounded-2xl border bg-white card-hover" style={{ borderColor: '#E2E8F0' }}>
+                                    <div className="w-10 h-10 rounded-xl mb-4 flex items-center justify-center" style={{ background: 'rgba(0,184,148,0.1)' }}><NavIcons.briefcase /></div>
+                                    <h3 className="text-lg font-bold mb-2 font-display" style={{ color: 'var(--dark)' }}>{t.companySetup.title}</h3>
+                                    <p className="text-sm leading-relaxed" style={{ color: 'var(--gray)' }}>{t.otherServicesPage.companyBrief}</p>
+                                </div>
+                            </div>
+                            <div className="text-center">
+                                <button onClick={() => goToPage('otherServices')} className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg btn-primary inline-flex items-center gap-2">{t.otherServicesPreview.cta} <NavIcons.arrowRight /></button>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* ===== TRAVEL PREVIEW ===== */}
+                    <section className="py-28 relative overflow-hidden" style={{ background: 'rgba(255,255,255,0.65)', backdropFilter: 'blur(2px)' }}>
+                        <div className="accent-orb w-72 h-72 -bottom-16 -left-16 float-1" style={{ background: 'var(--orange)' }}></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                            <div className="grid lg:grid-cols-2 gap-14 items-center">
+                                <div>
+                                    <div className="tag-badge mb-6 inline-flex" style={{ background: 'rgba(255,107,53,0.1)', color: 'var(--orange)' }}><NavIcons.plane />{t.travel.tag}</div>
+                                    <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.travel.title}</h2>
+                                    <p className="text-lg mb-8" style={{ color: 'var(--gray)' }}>{t.travel.subtitle}</p>
+                                    <button onClick={() => goToPage('travel')} className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg btn-primary flex items-center gap-2">{t.travel.cta} <NavIcons.arrowRight /></button>
+                                </div>
+                                <div className="grid grid-cols-2 gap-4">
+                                    {travelImages.slice(0, 4).map((img, i) => (
+                                        <div key={i} className="rounded-xl overflow-hidden shadow-lg h-48 ring-1 ring-black/5">
+                                            <img src={img.src} alt={img.alt} className="w-full h-full object-cover hover:scale-110 transition-transform duration-700" />
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* ===== REPORT SECTION ===== */}
+                    <section id="report" className="py-28 relative overflow-hidden">
+                        <div className="absolute inset-0 cross-pattern opacity-30"></div>
+                        
+                        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                            <div className="text-center mb-12">
+                                <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}><NavIcons.briefcase />{t.report.section.title}</div>
+                                <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.report.section.subtitle}</h2>
+                            </div>
+                            <div className="p-8 sm:p-12 rounded-3xl bg-white/80 backdrop-blur-sm ring-1 ring-black/[0.05] shadow-xl">
+                                <div className="space-y-6">
+                                    <p className="text-lg leading-relaxed" style={{ color: 'var(--dark)' }}>{t.report.section.desc1}</p>
+                                    <p className="text-lg leading-relaxed" style={{ color: 'var(--dark)' }}>{t.report.section.desc2}</p>
+                                    <p className="text-lg leading-relaxed" style={{ color: 'var(--dark)' }}>{t.report.section.desc3}</p>
+                                </div>
+                                <div className="mt-10 flex flex-col sm:flex-row items-center justify-between gap-6 pt-8" style={{ borderTop: '1px solid rgba(0,102,204,0.1)' }}>
+                                    <div className="flex items-center gap-4">
+                                        <div className="flex items-center gap-3">
+                                            <span className="text-2xl font-bold relative" style={{ color: '#EF4444', opacity: 0.7 }}>{t.report.oldPrice}<span className="absolute left-0 right-0" style={{ top: '50%', height: '3px', background: '#EF4444', transform: 'rotate(-8deg)' }}></span></span>
+                                            <div className="text-4xl font-extrabold font-display stat-glow" style={{ color: 'var(--blue)' }}>{t.report.price}</div>
+                                        </div>
+                                        <div className="text-sm font-medium" style={{ color: 'var(--gray)' }}>{t.report.tagline}</div>
+                                    </div>
+                                    <button onClick={() => scrollTo('contact')} className="px-8 py-4 rounded-xl font-semibold text-white shadow-lg btn-primary flex items-center gap-2">{t.report.section.cta} <NavIcons.arrowRight /></button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* ===== CONTACT ===== */}
+                    <section id="contact" className="py-28 relative overflow-hidden" style={{ background: 'rgba(248,250,252,0.55)' }}>
+                        <div className="absolute inset-0 dot-pattern opacity-40"></div>
+                        <div className="accent-orb w-60 h-60 top-10 -right-10 float-3" style={{ background: 'var(--blue)' }}></div>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                            <div className="grid lg:grid-cols-2 gap-16 items-start">
+                                <div>
+                                    <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(255,107,53,0.1)', color: 'var(--orange)' }}>{t.contact.tag}</div>
+                                    <h2 className="text-3xl sm:text-4xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.contact.title}</h2>
+                                    <p className="text-lg mb-8" style={{ color: 'var(--gray)' }}>{t.contact.subtitle}</p>
+                                    <div className="space-y-4">
+                                        <div className="flex items-center gap-4 p-4 rounded-xl bg-white shadow-sm ring-1 ring-black/[0.04] hover:shadow-md transition-all">
+                                            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'rgba(0,102,204,0.06)', color: 'var(--blue)' }}><NavIcons.mail /></div>
+                                            <div><div className="text-sm" style={{ color: 'var(--gray)' }}>Email</div><div className="font-semibold" style={{ color: 'var(--dark)' }}>{t.contact.info.email}</div></div>
+                                        </div>
+                                        <div className="p-4 rounded-xl bg-white shadow-sm ring-1 ring-black/[0.04]">
+                                            <div className="flex items-center gap-2 mb-4">
+                                                <span className="text-sm font-semibold" style={{ color: 'var(--dark)' }}>Phone & WhatsApp</span>
+                                                <img src="./whatsapp.png" alt="WhatsApp" className="w-5 h-5" />
+                                            </div>
+                                            <div className="grid sm:grid-cols-2 gap-3">
+                                                <div className="flex items-center gap-3 p-3 rounded-lg" style={{ background: 'rgba(248,250,252,0.55)' }}>
+                                                    <span className="text-xs px-2 py-1 rounded font-medium" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}>中文</span>
+                                                    <div><span className="font-medium text-sm" style={{ color: 'var(--dark)' }}>+86 135 1669 3401</span><span className="text-xs ml-1" style={{ color: 'var(--gray)' }}>{t.contact.info.noWhatsApp}</span></div>
+                                                </div>
+                                                <div className="flex items-center gap-3 p-3 rounded-lg" style={{ background: 'rgba(248,250,252,0.55)' }}>
+                                                    <span className="text-xs px-2 py-1 rounded font-medium" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}>IT/中文</span>
+                                                    <span className="font-medium text-sm" style={{ color: 'var(--dark)' }}>+39 351 8831356</span>
+                                                </div>
+                                                <div className="flex items-center gap-3 p-3 rounded-lg" style={{ background: 'rgba(248,250,252,0.55)' }}>
+                                                    <span className="text-xs px-2 py-1 rounded font-medium" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}>EN</span>
+                                                    <span className="font-medium text-sm" style={{ color: 'var(--dark)' }}>+41 77 9049223</span>
+                                                </div>
+                                                <div className="flex items-center gap-3 p-3 rounded-lg" style={{ background: 'rgba(248,250,252,0.55)' }}>
+                                                    <span className="text-xs px-2 py-1 rounded font-medium" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}>DE</span>
+                                                    <span className="font-medium text-sm" style={{ color: 'var(--dark)' }}>+41 77 9049223</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="flex items-center gap-4 p-4 rounded-xl bg-white shadow-sm ring-1 ring-black/[0.04] hover:shadow-md transition-all">
+                                            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'rgba(0,102,204,0.06)', color: 'var(--blue)' }}><NavIcons.mapPin /></div>
+                                            <div><div className="text-sm" style={{ color: 'var(--gray)' }}>Location</div><div className="font-semibold" style={{ color: 'var(--dark)' }}>{t.contact.info.location}</div></div>
+                                        </div>
+                                        <div className="flex items-center gap-4 p-4 rounded-xl bg-white shadow-sm ring-1 ring-black/[0.04] hover:shadow-md transition-all">
+                                            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'rgba(0,102,204,0.06)', color: 'var(--blue)' }}><NavIcons.clock /></div>
+                                            <div><div className="text-sm" style={{ color: 'var(--gray)' }}>Response</div><div className="font-semibold" style={{ color: 'var(--dark)' }}>{t.contact.info.response}</div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="p-8 rounded-3xl shadow-xl shadow-blue-500/[0.08] bg-white ring-1 ring-black/[0.05]">
+                                    <form onSubmit={handleSubmit} className="space-y-5">
+                                        <div><label className="block text-sm font-semibold mb-2" style={{ color: 'var(--dark)' }}>{t.contact.form.name}</label><input type="text" name="name" required className="w-full px-4 py-3.5 rounded-xl border transition-all bg-gray-50/50 hover:bg-white focus:bg-white" style={{ borderColor: '#E2E8F0' }} /></div>
+                                        <div><label className="block text-sm font-semibold mb-2" style={{ color: 'var(--dark)' }}>{t.contact.form.email}</label><input type="email" name="email" required className="w-full px-4 py-3.5 rounded-xl border transition-all bg-gray-50/50 hover:bg-white focus:bg-white" style={{ borderColor: '#E2E8F0' }} /></div>
+                                        <div><label className="block text-sm font-semibold mb-2" style={{ color: 'var(--dark)' }}>{t.contact.form.company}</label><input type="text" name="company" className="w-full px-4 py-3.5 rounded-xl border transition-all bg-gray-50/50 hover:bg-white focus:bg-white" style={{ borderColor: '#E2E8F0' }} /></div>
+                                        <div><label className="block text-sm font-semibold mb-2" style={{ color: 'var(--dark)' }}>{t.contact.form.service}</label><select name="service" className="w-full px-4 py-3.5 rounded-xl border transition-all bg-gray-50/50 hover:bg-white cursor-pointer" style={{ borderColor: '#E2E8F0' }}>{t.contact.form.serviceOptions.map((opt, i) => <option key={i} value={i === 0 ? '' : opt}>{opt}</option>)}</select></div>
+                                        <div><label className="block text-sm font-semibold mb-2" style={{ color: 'var(--dark)' }}>{t.contact.form.message}</label><textarea name="message" rows={4} required className="w-full px-4 py-3.5 rounded-xl border transition-all resize-none bg-gray-50/50 hover:bg-white focus:bg-white" style={{ borderColor: '#E2E8F0' }}></textarea></div>
+                                        <input type="hidden" name="language" value={lang} />
+                                        {formStatus === 'success' && <div className="p-4 rounded-xl text-sm flex items-center gap-2 font-medium" style={{ background: 'rgba(0,184,148,0.1)', color: '#00896B' }}><NavIcons.check />{t.contact.form.success}</div>}
+                                        {formStatus === 'error' && <div className="p-4 rounded-xl text-sm font-medium" style={{ background: 'rgba(255,107,53,0.1)', color: '#CC5522' }}>{t.contact.form.error}</div>}
+                                        <button type="submit" disabled={formStatus === 'sending'} className="w-full py-4 rounded-xl font-semibold text-white shadow-lg btn-primary flex items-center justify-center gap-2 disabled:opacity-70">{formStatus === 'sending' ? t.contact.form.sending : t.contact.form.submit} {formStatus !== 'sending' && <NavIcons.arrowRight />}</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* ===== JOIN TEAM ===== */}
+                    <section className="py-20" style={{ background: 'rgba(255,255,255,0.65)' }}>
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="p-10 rounded-3xl text-center relative overflow-hidden" style={{ background: 'linear-gradient(135deg, rgba(0,102,204,0.05), rgba(255,107,53,0.05))', border: '1px solid rgba(0,102,204,0.12)' }}>
+                                <div className="relative z-10">
+                                    <div className="tag-badge mb-4 inline-flex" style={{ background: 'rgba(0,102,204,0.08)', color: 'var(--blue)' }}><NavIcons.users />{t.joinTeam.tag}</div>
+                                    <h2 className="text-2xl sm:text-3xl font-bold font-display mb-4" style={{ color: 'var(--dark)' }}>{t.joinTeam.title}</h2>
+                                    <p className="text-lg mb-8 max-w-2xl mx-auto" style={{ color: 'var(--gray)' }}>{t.joinTeam.desc}</p>
+                                    <button onClick={() => goToPage('careers')} className="px-8 py-4 rounded-xl font-semibold btn-outline inline-flex items-center gap-2">{t.joinTeam.cta} <NavIcons.arrowRight /></button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <Footer />
+                </div>
+            )};
+
+            if (currentPage === 'travel') return <TravelPage />;
+            if (currentPage === 'otherServices') return <OtherServicesPage />;
+            if (currentPage === 'careers') return <CareersPage />;
+            return <HomePage />;
+        }
+
+        ReactDOM.createRoot(document.getElementById('app')).render(<CConnect />);
+    </script>
+</body>
+</html>
